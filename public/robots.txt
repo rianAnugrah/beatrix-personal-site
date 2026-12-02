@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://beatrixcdn.vercel.app/sitemap-index.xml

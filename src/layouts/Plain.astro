@@ -1,0 +1,32 @@
+---
+/**
+ * Bare layout for placeholder pages (Astro tutorial leftovers).
+ * Keeps them from hurting search results: noindex, no social preview.
+ */
+export interface Props {
+  title: string;
+  description?: string;
+}
+
+const props: any = Astro.props;
+const pageTitle: string =
+  props.title ?? props.frontmatter?.title ?? "Page";
+const pageDescription: string =
+  props.description ?? props.frontmatter?.description ?? "Placeholder page, not part of the portfolio.";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={pageDescription} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <title>{pageTitle} — Beatrix Intan Cendana</title>
+  </head>
+  <body class="p-8" style="font-family: 'Open Sans', sans-serif;">
+    <p><a href="/">&larr; Back to home</a></p>
+    <slot />
+  </body>
+</html>
