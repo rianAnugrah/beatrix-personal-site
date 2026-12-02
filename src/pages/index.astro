@@ -6,9 +6,9 @@ import Footer from '../components/Footer.astro';
 import ContainerSavicore from '../components/home/ContainerSavicore.astro';
 import TrustedBy from '../components/home/TrustedBy.astro';
 import WhatPeopleSay from '../components/home/WhatPeopleSay.astro';
-import ContainerBrightWaste from '../components/home/ContainerBrightWaste.astro';
-import ContainerSmartShopping from '../components/home/ContainerSmartShopping.astro';
 import ContainerParabled from '../components/home/ContainerParabled.astro';
+import ContainerAlibaba from '../components/home/ContainerAlibaba.astro';
+import OtherProjects from '../components/home/OtherProjects.astro';
 
 
 
@@ -18,21 +18,11 @@ import ContainerParabled from '../components/home/ContainerParabled.astro';
     <Navbar />
     <main class="main w-full max-w-[800px] mx-auto lg:max-w-full overflow-x-hidden">
         <Hero />
-        <!--a href="/works/savicore" id="works">
-            <ContainerSavicore />
-        </a-->
-        <a href="/works/parabled" >
-            <ContainerParabled />
-        </a>
+        <ContainerAlibaba />
+        <ContainerSavicore />
+        <ContainerParabled />
 
-        <a href="/works/grocery-go">
-
-            <ContainerSmartShopping />
-        </a>
-
-        <a href="/works/brightwaste">
-            <ContainerBrightWaste />
-        </a>
+        <OtherProjects />
 
 
 

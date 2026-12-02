@@ -1,0 +1,127 @@
+---
+import { Image } from "astro:assets";
+import brightwasteImg from "../../assets/home/container-desktop-brightwaste.png";
+import groceryImg from "../../assets/home/container-desktop-grocery-go.png";
+
+const projects = [
+  {
+    title: "BrightWaste",
+    subtitle: "Web | UX Design | UX Writing",
+    desc: "A sustainable marketplace website that offers users the option to either sell used items or upcycle them.",
+    href: "/works/brightwaste",
+    img: brightwasteImg,
+  },
+  {
+    title: "Grocery Go",
+    subtitle: "Mobile | UX Design | UX Writing",
+    desc: "An iOS shopping app that automatically scans items in a customer's offline grocery cart, successfully increased shop revenue by 25%.",
+    href: "/works/grocery-go",
+    img: groceryImg,
+  },
+];
+---
+
+<section
+  id="other-projects"
+  class="w-full max-w-[80rem] mx-auto px-6 lg:px-[7.5rem] mt-[4rem] mb-[4rem]"
+>
+  <div class="flex items-end justify-between gap-4 mb-8">
+    <h2
+      class="w-full text-center text-[2rem] xl:text-[3rem] font-bold leading-[1.1]"
+      style="font-family: 'Playfair Display', serif;"
+    >
+      Other Projects
+    </h2>
+    <div data-carousel-nav class="hidden gap-2 shrink-0">
+      <button
+        type="button"
+        data-carousel-prev
+        aria-label="Previous project"
+        class="w-10 h-10 rounded-full border border-[#2f0bff] text-[#2f0bff] flex items-center justify-center hover:bg-[#2f0bff] hover:text-white transition-colors disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#2f0bff]"
+      >
+        &#8592;
+      </button>
+      <button
+        type="button"
+        data-carousel-next
+        aria-label="Next project"
+        class="w-10 h-10 rounded-full border border-[#2f0bff] text-[#2f0bff] flex items-center justify-center hover:bg-[#2f0bff] hover:text-white transition-colors disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#2f0bff]"
+      >
+        &#8594;
+      </button>
+    </div>
+  </div>
+
+  <div
+    data-carousel
+    class="flex gap-8 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+  >
+    {
+      projects.map((project) => (
+        <a
+          href={project.href}
+          class="snap-start shrink-0 w-[85%] sm:w-[70%] lg:w-[calc(50%-1rem)] flex flex-col"
+        >
+          <div class="w-full rounded-xl overflow-hidden bg-[#f5f3ff]">
+            <Image
+              src={project.img}
+              alt={project.title}
+              class="w-full h-auto object-contain"
+            />
+          </div>
+          <p class="text-[#2f0bff] text-base mt-4 mb-1">{project.subtitle}</p>
+          <h3
+            class="text-2xl font-bold mb-2"
+            style="font-family: 'Playfair Display', serif;"
+          >
+            {project.title}
+          </h3>
+          <p class="italic text-base mb-2">{project.desc}</p>
+          <span class="text-[#2f0bff] font-semibold underline">
+            Read case study
+          </span>
+        </a>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll("[data-carousel]").forEach((track) => {
+    const section = track.closest("section");
+    const nav = section && section.querySelector("[data-carousel-nav]");
+    const prev = nav && nav.querySelector("[data-carousel-prev]");
+    const next = nav && nav.querySelector("[data-carousel-next]");
+
+    const step = () => {
+      const first = track.firstElementChild;
+      return (first ? first.offsetWidth : track.clientWidth) + 32;
+    };
+
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth - 1;
+      const scrollable = max > 0;
+      if (nav) {
+        nav.classList.toggle("hidden", !scrollable);
+        nav.classList.toggle("flex", scrollable);
+      }
+      if (prev) prev.disabled = track.scrollLeft <= 0;
+      if (next) next.disabled = track.scrollLeft >= max;
+    };
+
+    if (prev) {
+      prev.addEventListener("click", () => {
+        track.scrollBy({ left: -step(), behavior: "smooth" });
+      });
+    }
+    if (next) {
+      next.addEventListener("click", () => {
+        track.scrollBy({ left: step(), behavior: "smooth" });
+      });
+    }
+
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  });
+</script>

@@ -5,6 +5,8 @@ export interface Props {
 
 const { title } = Astro.props;
 
+import ImageZoom from "../components/ImageZoom.astro";
+
 
 // import { defineMetadata } from "astro:head";
 
@@ -71,5 +73,6 @@ const { title } = Astro.props;
   </head>
   <body class="text-[#020202] bg-[#FFF2EF] lg:bg-white" style="font-family: 'Open Sans', sans-serif;">
     <slot />
+    <ImageZoom />
   </body>
 </html>

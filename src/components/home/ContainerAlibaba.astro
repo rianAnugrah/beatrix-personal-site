@@ -1,0 +1,84 @@
+---
+import { Image } from "astro:assets";
+import scDesktop from "../../assets/home/container-desktop-alibaba.png";
+
+const title = "Alibaba.com";
+const subtitle = "App | UX Writing | Localization";
+const desc1 = "B2B funnel purchase journey";
+const desc2 =
+  "Navigate the B2B purchase journey for Indonesian business buyers to outperform global benchmarks by 2.49%.";
+---
+
+<section
+  class="reveal-section w-full lg:w-[80rem] mb-[3rem] lg:mb-0 mx-auto lg:h-[30rem] flex flex-col lg:flex-row items-center px-0 lg:px-[7.5rem]"
+>
+  <div class="w-full lg:w-[35.5rem] lg:h-[30rem] shrink-0">
+    <Image
+      src={scDesktop}
+      alt="Alibaba.com product page"
+      class="w-full h-full object-contain"
+    />
+  </div>
+  <div class="flex p-[1.5rem] lg:px-[2.375rem] flex-col justify-center">
+    <h2
+      class="text-left w-full text-[2rem] xl:text-[3rem] font-bold leading-[3rem] mb-4"
+      style="font-family: 'Playfair Display', serif;"
+    >
+      {title}
+    </h2>
+    <p
+      class="text-left w-full text-xl mb-4"
+      style="font-family: 'Playfair Display', serif;"
+    >
+      {subtitle}
+    </p>
+    <p
+      class="w-full text-xl mb-4 font-bold"
+      style="font-family: 'Playfair Display', serif;"
+    >
+      {desc1}
+    </p>
+    <p class="italic w-full text-xl mb-4">{desc2}</p>
+    <span
+      class="text-[#2f0bff] text-xl font-semibold underline cursor-default"
+      style="font-family: 'Playfair Display', serif;">Read case study</span
+    >
+  </div>
+</section>
+
+<style>
+  .reveal-section {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .reveal-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const sections = document.querySelectorAll(".reveal-section");
+
+    const observer = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+      }
+    );
+
+    sections.forEach((section) => {
+      observer.observe(section);
+    });
+  });
+</script>

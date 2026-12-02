@@ -1,0 +1,173 @@
+<div
+  id="image-zoom"
+  class="fixed inset-0 z-[999] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Gambar diperbesar"
+>
+  <button
+    type="button"
+    data-zoom-close
+    aria-label="Tutup"
+    class="absolute top-4 right-4 z-10 w-11 h-11 rounded-full bg-white/90 text-[#020202] text-2xl leading-none flex items-center justify-center hover:bg-white transition-colors"
+  >
+    &times;
+  </button>
+  <img
+    data-zoom-img
+    alt=""
+    class="max-h-[90vh] max-w-[95vw] object-contain rounded-lg shadow-2xl"
+  />
+</div>
+
+<style>
+  #image-zoom {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms ease, visibility 0s linear 220ms;
+  }
+
+  #image-zoom.is-open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 220ms ease, visibility 0s linear 0s;
+  }
+
+  #image-zoom [data-zoom-img] {
+    opacity: 0;
+    transform: scale(0.94);
+    transition: opacity 200ms ease,
+      transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  #image-zoom.is-open [data-zoom-img] {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  :global(.zoomable) {
+    cursor: zoom-in !important;
+  }
+
+  :global(body.zoom-open) {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #image-zoom,
+    #image-zoom [data-zoom-img] {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const overlay = document.getElementById("image-zoom");
+    if (!overlay) return;
+
+    const modalImg = overlay.querySelector("[data-zoom-img]");
+    const closeBtn = overlay.querySelector("[data-zoom-close]");
+    const CLOSE_DELAY = 240;
+
+    let lastFocused = null;
+    let unlockTimer = null;
+    let closingTimer = null;
+
+    const biggestSource = (img) => {
+      const srcset = img.getAttribute("srcset");
+      if (srcset) {
+        let best = null;
+        let bestWidth = -1;
+        srcset.split(",").forEach((part) => {
+          const bits = part.trim().split(/\s+/);
+          const url = bits[0];
+          const width = bits[1] ? parseFloat(bits[1]) : 0;
+          if (url && width > bestWidth) {
+            bestWidth = width;
+            best = url;
+          }
+        });
+        if (best) return best;
+      }
+      return img.currentSrc || img.src;
+    };
+
+    const open = (img) => {
+      clearTimeout(closingTimer);
+      clearTimeout(unlockTimer);
+      modalImg.src = biggestSource(img);
+      modalImg.alt = img.alt || "";
+      lastFocused = document.activeElement;
+      overlay.setAttribute("aria-hidden", "false");
+      document.body.classList.add("zoom-open");
+      requestAnimationFrame(() => overlay.classList.add("is-open"));
+      if (closeBtn) closeBtn.focus();
+    };
+
+    const close = () => {
+      overlay.classList.remove("is-open");
+      overlay.setAttribute("aria-hidden", "true");
+      unlockTimer = setTimeout(() => {
+        document.body.classList.remove("zoom-open");
+      }, CLOSE_DELAY);
+      closingTimer = setTimeout(() => {
+        modalImg.removeAttribute("src");
+      }, CLOSE_DELAY);
+      if (lastFocused && typeof lastFocused.focus === "function") {
+        lastFocused.focus();
+      }
+    };
+
+    const enhance = () => {
+      document.querySelectorAll("img").forEach((img) => {
+        if (img.closest("#image-zoom")) return;
+        if (img.dataset.zoomBound === "1" || img.hasAttribute("data-no-zoom")) {
+          return;
+        }
+        const box = img.getBoundingClientRect();
+        if (box.width < 240 || box.height < 120) return;
+
+        img.dataset.zoomBound = "1";
+        img.classList.add("zoomable");
+        img.setAttribute("tabindex", "0");
+        img.setAttribute("role", "button");
+        img.setAttribute(
+          "aria-label",
+          (img.alt ? img.alt + " — " : "") + "Perbesar gambar"
+        );
+
+        img.addEventListener("click", (event) => {
+          if (img.closest("a")) event.preventDefault();
+          open(img);
+        });
+
+        img.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            open(img);
+          }
+        });
+      });
+    };
+
+    overlay.addEventListener("click", (event) => {
+      if (event.target === overlay || event.target.closest("[data-zoom-close]")) {
+        close();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && overlay.classList.contains("is-open")) {
+        close();
+      }
+    });
+
+    enhance();
+    window.addEventListener("load", enhance);
+    window.addEventListener("resize", enhance);
+  });
+</script>
