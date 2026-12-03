@@ -10,6 +10,7 @@ const projects = [
     desc: "A sustainable marketplace website that offers users the option to either sell used items or upcycle them.",
     href: "/works/brightwaste",
     img: brightwasteImg,
+    award: "🤩 Courier Hacks: First and Public Favorite Winner 🤩",
   },
   {
     title: "Grocery Go",
@@ -17,6 +18,7 @@ const projects = [
     desc: "An iOS shopping app that automatically scans items in a customer's offline grocery cart, successfully increased shop revenue by 25%.",
     href: "/works/grocery-go",
     img: groceryImg,
+    award: "",
   },
 ];
 ---
@@ -103,6 +105,9 @@ const projects = [
             >
               {project.title}
             </h3>
+            {project.award && (
+              <p class="font-bold text-base mb-2">{project.award}</p>
+            )}
             <p class="italic text-base mb-2">{project.desc}</p>
             <span class="text-[#2f0bff] font-semibold underline">
               Read case study
