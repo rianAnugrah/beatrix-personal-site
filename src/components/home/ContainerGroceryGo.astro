@@ -1,0 +1,54 @@
+---
+import { Image } from "astro:assets";
+import scDesktop from "../../assets/home/container-desktop-grocery-go.png";
+
+const title = "Grocery Go";
+const subtitle = "Mobile | UX Design | UX Writing";
+const desc =
+  "An iOS shopping app that automatically scans items in a customer's offline grocery cart, successfully increased shop revenue by 25%.";
+---
+
+<section
+  class="reveal-section w-full lg:w-[80rem] mb-[3rem] lg:mb-0 mx-auto lg:h-[30rem] flex flex-col lg:flex-row items-center px-0 lg:px-[7.5rem]"
+>
+  <div class="w-full lg:w-[35.5rem] lg:h-[30rem] shrink-0">
+    <Image
+      src={scDesktop}
+      alt="Grocery Go app screens"
+      class="w-full h-full object-contain"
+    />
+  </div>
+  <div class="flex p-[1.5rem] lg:px-[2.375rem] flex-col justify-center">
+    <h2
+      class="text-left w-full text-[2rem] xl:text-[3rem] font-bold leading-[3rem] mb-4"
+      style="font-family: 'Playfair Display', serif;"
+    >
+      {title}
+    </h2>
+    <p
+      class="text-left w-full text-xl mb-4"
+      style="font-family: 'Playfair Display', serif;"
+    >
+      {subtitle}
+    </p>
+    <p class="italic w-full text-xl mb-4">{desc}</p>
+    <a
+      href="/works/grocery-go"
+      class="text-[#2f0bff] text-xl font-semibold underline"
+      style="font-family: 'Playfair Display', serif;">Read case study</a
+    >
+  </div>
+</section>
+
+<style>
+  .reveal-section {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .reveal-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
