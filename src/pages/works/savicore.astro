@@ -11,7 +11,8 @@ import oldSiteImg from "../../assets/savicore/old-site.png";
 import iaImg from "../../assets/savicore/ia.png";
 import brandingImg from "../../assets/savicore/branding.png";
 import plansImg from "../../assets/savicore/plans.png";
-import paymentImg from "../../assets/savicore/payment.png";
+import paymentTopImg from "../../assets/savicore/payment-1.png";
+import paymentBottomImg from "../../assets/savicore/payment-2.png";
 import dashboardImg from "../../assets/savicore/dashboard.png";
 import scheduleLecturesImg from "../../assets/savicore/schedule-lectures.png";
 import scheduleGroupImg from "../../assets/savicore/schedule-group.png";
@@ -396,8 +397,16 @@ const otherProjects = [
 
       <div class="mt-8">
         <Image
-          src={paymentImg}
+          src={paymentTopImg}
           alt="Savicore registration, order summary, account creation and subscription policy screens"
+          class="w-full h-auto"
+        />
+      </div>
+
+      <div class="mt-6">
+        <Image
+          src={paymentBottomImg}
+          alt="Savicore payment details and card selection screens"
           class="w-full h-auto"
         />
       </div>
@@ -579,14 +588,10 @@ const otherProjects = [
   <SectionNav
     sections={[
       { id: "overview", label: "Overview" },
-      { id: "concern", label: "Concern" },
-      { id: "features", label: "Features" },
-      { id: "branding", label: "Branding" },
-      { id: "plans", label: "Plans" },
-      { id: "payment", label: "Payment" },
-      { id: "dashboard", label: "Dashboard" },
-      { id: "schedule", label: "Schedule" },
-      { id: "next", label: "Next" },
+      { id: "concern", label: "Research" },
+      { id: "features", label: "Strategy" },
+      { id: "branding", label: "Design" },
+      { id: "next", label: "Learning" },
     ]}
   />
 </Layout>
