@@ -1,31 +1,951 @@
 ---
-import Layout from '../../layouts/Layout.astro'
-import Navbar from '../../components/Navbar.astro'
-import Footer from '../../components/Footer.astro'
-import Parabled_1_overview from "../../components/parabled/Parabled_1_overview.astro";
-import Parabled_2_emphatize from "../../components/parabled/Parabled_2_emphatize.astro";
-import Parabled_3_define from "../../components/parabled/Parabled_3_define.astro";
-import Parabled_4_ideate from "../../components/parabled/Parabled_4_ideate.astro";
-import Parabled_5_prototype from "../../components/parabled/Parabled_5_prototype.astro";
-import Parabled_6_test from "../../components/parabled/Parabled_6_test.astro";
-import SectionNav from '../../components/SectionNav.astro';
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+import SectionNav from "../../components/SectionNav.astro";
+
+import heroImg from "../../assets/parabled/overview-hero.png";
+import oldHomeImg from "../../assets/parabled/old-parabled-home.png";
+import oldServicesImg from "../../assets/parabled/overview-existing-website.png";
+import oldPricingImg from "../../assets/parabled/overview-existing-pricing.png";
+import metafyImg from "../../assets/parabled/overview-metafy.png";
+import betterGamerImg from "../../assets/parabled/overview-better-gamer.png";
+import howItWorksImg from "../../assets/parabled/overview-how-it-works.png";
+import empathyMapImg from "../../assets/parabled/define-emphaty-map.png";
+import firstOptionImg from "../../assets/parabled/first-option.png";
+import secondOptionImg from "../../assets/parabled/second-option.png";
+import uniqueImg from "../../assets/parabled/what-make-us-unique.png";
+import servicesImg from "../../assets/parabled/sevices.png";
+import previousDesignImg from "../../assets/parabled/previous-design.png";
+import currentDesignImg from "../../assets/parabled/current-design.png";
+import subscriptionImg from "../../assets/parabled/subscription-plan.png";
+import prototypeGif from "../../assets/parabled/parabled-prototype.gif";
+import testingImg from "../../assets/parabled/usablitiy-testing.png";
+import expectationsImg from "../../assets/parabled/user-expectations.png";
+import missionImg from "../../assets/parabled/mission-acomplished.png";
+
+import savicoreImg from "../../assets/savicore/hero.png";
+import brightwasteImg from "../../assets/home/container-desktop-brightwaste.png";
+
+const otherProjects = [
+  {
+    title: "Savicore",
+    subtitle: "Web | Mobile | UX Design | UX Writing",
+    desc: "Optimize the checkout, dashboard, and group coaching registration process to target 50 subscribers per month.",
+    img: savicoreImg,
+    href: "/works/savicore",
+  },
+  {
+    title: "BrightWaste",
+    subtitle: "Web | UX Design | UX Writing",
+    desc: "A sustainable marketplace website that offers users the option to either sell used items or upcycle them.",
+    img: brightwasteImg,
+    href: "/works/brightwaste",
+  },
+];
 ---
 
 <Layout
   title="Parabled — UX Case Study"
-  description="Revamping the Parabled learning platform: a UX design and UX writing case study covering research, definition, ideation, prototype and testing."
+  description="Parabled case study: revamping an esports coaching platform website through research, empathy mapping, homepage and subscription ideation, prototyping and Maze usability testing."
 >
-    <Navbar />
-    <section class="flex overflow-hidden flex-col items-end mx-auto w-full max-w-[64rem]">
+  <Navbar />
+  <main class="main w-full overflow-x-hidden">
+    <!-- Hero -->
+    <div class="w-full max-w-[80rem] mx-auto px-6 lg:px-[7.5rem] pt-2 lg:pt-4">
+      <h1
+        class="w-full text-center text-[2.25rem] lg:text-[3rem] leading-[1.15] font-bold text-[#020202]"
+        style="font-family: 'Playfair Display', serif;"
+      >
+        Parabled
+      </h1>
+      <p class="w-full text-center max-w-[54rem] mx-auto mt-5 text-lg lg:text-2xl leading-relaxed">
+        Revamping an esports coaching platform website that enables esports
+        enthusiasts to <em class="font-semibold">level up their gaming skills</em>
+        at an affordable price.
+      </p>
+    </div>
 
-        <Parabled_1_overview />
-        <Parabled_2_emphatize />
-        <Parabled_3_define />
-        <Parabled_4_ideate />
-        <Parabled_5_prototype />
-        <Parabled_6_test />
+    <div class="w-full mt-10 lg:mt-12">
+      <Image
+        src={heroImg}
+        alt="The new Parabled homepage and subscription plan page"
+        class="w-full h-auto"
+        loading="eager"
+      />
+    </div>
+
+    <div class="w-full max-w-[80rem] mx-auto px-6 lg:px-[7.5rem]">
+      <!-- Project meta -->
+      <div
+        class="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-8 max-w-[60rem] mx-auto mt-14 lg:mt-20 text-center"
+      >
+        <div class="flex flex-col items-center">
+          <svg class="w-10 h-10 mb-3" viewBox="0 0 24 24" fill="none" stroke="#020202" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="8" r="3.2"></circle>
+            <path d="M3.2 20c0-3.2 2.6-5.6 5.8-5.6s5.8 2.4 5.8 5.6"></path>
+            <circle cx="17.5" cy="9.5" r="2.4"></circle>
+            <path d="M15.4 14.9c2.7.2 4.8 2.2 4.8 5.1"></path>
+          </svg>
+          <h2 class="text-lg tracking-[0.08em] font-semibold uppercase text-[#020202]" style="font-family: 'Playfair Display', serif;">Team</h2>
+          <p class="mt-2 text-base leading-relaxed max-w-[19rem]">
+            5 UX Designers, 5+ Developers, 3+ Product Managers, and myself as a UX Writer
+          </p>
+        </div>
+        <div class="flex flex-col items-center">
+          <svg class="w-10 h-10 mb-3" viewBox="0 0 24 24" fill="none" stroke="#020202" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v5.3l3.6 2.1"></path>
+          </svg>
+          <h2 class="text-lg tracking-[0.08em] font-semibold uppercase text-[#020202]" style="font-family: 'Playfair Display', serif;">Duration</h2>
+          <p class="mt-2 text-base">Sep 2023 - Feb 2024</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <svg class="w-10 h-10 mb-3" viewBox="0 0 24 24" fill="none" stroke="#020202" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 4.5l14.5 14.5"></path>
+            <path d="M19 4.5L4.5 19"></path>
+            <path d="M6.8 3.2l2.4 2.4-3.6 3.6-2.4-2.4 3.6-3.6z"></path>
+            <path d="M17.2 20.8l-2.4-2.4 3.6-3.6 2.4 2.4-3.6 3.6z"></path>
+          </svg>
+          <h2 class="text-lg tracking-[0.08em] font-semibold uppercase text-[#020202]" style="font-family: 'Playfair Display', serif;">Tools</h2>
+          <p class="mt-2 text-base">Figma, Google Docs, Trello</p>
+        </div>
+      </div>
+
+      <div class="quote-lavender max-w-[54rem] mx-auto mt-14">
+        <p class="quote-text">
+          As a UX writer or content lead, I collaborated with UX designers and
+          developers to redesign esports content aimed at attracting potential
+          students and partners to our learning platform. We
+          <em class="font-semibold">focused on revamping the existing website</em>.
+        </p>
+      </div>
+
+      <!-- Overview -->
+      <section id="overview" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
+        <p class="case-label">Overview</p>
+        <h2 class="case-h2">Esports is growing, and so is the learning platform</h2>
+        <p class="case-p">
+          Parabled has a vision of becoming the next biggest esports coaching
+          platform, not only offering one game (the current game being League of
+          Legends) but also branching out to more games, such as Valorant, Mobile
+          Legends, and others.
+        </p>
+
+        <div class="quote-blue mt-8">
+          <h3 class="quote-h3">Our goals were...</h3>
+          <p>
+            ...to understand the current issues with the existing Parabled and
+            other learning platforms, evaluate how the new Parabled website
+            provides a better structure and user experience, and identify the
+            critical features to prioritize for the next iteration of the product.
+          </p>
+        </div>
+
+        <h3 class="case-h3 mt-14">Analyze the issues of existing Parabled website</h3>
+        <p class="case-p">
+          Analyzing and reviewing the previous Parabled website was the best
+          approach before conducting user research and revamping the entire
+          website directly.
+        </p>
+        <p class="case-p">These were our analysis of the website:</p>
+      </section>
+
+      <div class="mt-8">
+        <Image src={oldHomeImg} alt="The previous Parabled homepage" class="w-full h-auto rounded-lg" />
+      </div>
+
+      <div class="max-w-[54rem] mx-auto mt-10">
+        <h3 class="case-h4">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6.5L18 12l-5.5 5.5"></path></svg>
+          </span>
+          The font was in all caps
+        </h3>
+        <p class="case-p">
+          The font gave the impression of 'shouting' rather than inviting people
+          to join the platform.
+        </p>
+
+        <h3 class="case-h4 mt-10">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6.5L18 12l-5.5 5.5"></path></svg>
+          </span>
+          The alignment was a bit off
+        </h3>
+        <p class="case-p">
+          The alignment of the website seemed off
+          <strong>due to the limitations of the website builder</strong>.
+          Customization options for alignment were limited. For instance, the
+          "Log In" button was not aligned with the navigation bar.
+        </p>
+
+        <h3 class="case-h4 mt-10">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6.5L18 12l-5.5 5.5"></path></svg>
+          </span>
+          No clear CTA
+        </h3>
+        <p class="case-p">
+          There were no call-to-action elements on the website, aside from
+          directing users to Discord. But what's the point of joining Discord if
+          our primary goal was to sell the service?
+        </p>
+      </div>
+
+      <div class="mt-10">
+        <Image src={oldServicesImg} alt="The previous Parabled services section" class="w-full h-auto rounded-lg" />
+      </div>
+
+      <div class="max-w-[54rem] mx-auto mt-10">
+        <h3 class="case-h4">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6.5L18 12l-5.5 5.5"></path></svg>
+          </span>
+          The website contained too much text
+        </h3>
+        <h3 class="case-h4 mt-6">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6.5L18 12l-5.5 5.5"></path></svg>
+          </span>
+          The cards looked like clickable
+        </h3>
+      </div>
+
+      <div class="mt-10">
+        <Image src={oldPricingImg} alt="The previous Parabled pricing page" class="w-full h-auto rounded-lg" />
+      </div>
+
+      <div class="max-w-[54rem] mx-auto mt-10">
+        <h3 class="case-h4">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6.5L18 12l-5.5 5.5"></path></svg>
+          </span>
+          Each package was not complete
+        </h3>
+        <p class="case-p">
+          The subscription plan page was confusing. Each package began with the
+          statement, "5 weekly live classrooms." The question was:
+        </p>
+      </div>
+
+      <div class="quote-blue quote-blue--centered max-w-[54rem] mx-auto mt-6">
+        <p class="quote-text italic">
+          How many hours should a student dedicate to each class?
+        </p>
+      </div>
+
+      <div class="max-w-[54rem] mx-auto mt-10">
+        <h3 class="case-h4">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6.5L18 12l-5.5 5.5"></path></svg>
+          </span>
+          It didn't show the difference
+        </h3>
+        <p class="case-p">
+          The package didn't clearly show the differences between the three
+          options. We needed to spend a few minutes reading to understand the
+          distinctions.
+        </p>
+
+        <h3 class="case-h4 mt-10">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6.5L18 12l-5.5 5.5"></path></svg>
+          </span>
+          The 'best value' text was too small
+        </h3>
+        <p class="case-p">
+          I understand this can be viewed from both a marketing and UX design
+          perspective. However, to sell the item, we need to make the UI and
+          content more visually appealing and engaging to attract users to click.
+          Perhaps we could try making the button ('Best value') bigger or
+          changing the card color to differentiate it from the other packages?
+        </p>
+      </div>
+
+      <div class="quote-lavender max-w-[54rem] mx-auto mt-12">
+        <p class="quote-text">
+          Based on the analysis conducted by the designers and me, there were
+          issues with alignment, lengthy text, and calls-to-action.
+        </p>
+      </div>
+
+      <!-- Research -->
+      <section id="research" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
+        <p class="case-label">Two research methods</p>
+        <h2 class="case-h2">Gather insights from different approaches</h2>
+        <p class="case-p">
+          To get a better understanding of the esports industry and expectations
+          of the current and potential students, we utilized two research
+          methods: competitive analysis and customer interviews.
+        </p>
+
+        <h3 class="case-h4 mt-10">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6.5L18 12l-5.5 5.5"></path></svg>
+          </span>
+          Competitive analysis
+        </h3>
+        <p class="case-p">
+          At the time we conducted the research, there weren't many coaching
+          websites to compare with, aside from two competitors.
+        </p>
+      </section>
+
+      <div class="mt-8">
+        <Image src={metafyImg} alt="Metafy homepage" class="w-full h-auto rounded-lg" />
+      </div>
+
+      <div class="explain-box max-w-[54rem] mx-auto mt-8">
+        <h3 class="explain-title">1. Metafy</h3>
+        <h4 class="explain-h4">Metafy offers a wider variety of games than we do</h4>
+        <p class="explain-p">
+          While we currently offer only one game, League of Legends, Metafy
+          provides a broader selection. We understand that we cannot expand our
+          game offerings too quickly, as we are still new to the gaming industry.
+        </p>
+        <h4 class="explain-h4">Similar pricing rates, but no free trial</h4>
+        <p class="explain-p">
+          Unlike Metafy, we offer a free trial that allows new students or
+          beginners to experience what it feels like to be a pro gamer.
+        </p>
+        <h4 class="explain-h4">Website offers more appealing visuals</h4>
+        <p class="explain-p">
+          Their website design is impressive, featuring more appealing visuals
+          and a cool background.
+        </p>
+      </div>
+
+      <div class="mt-12">
+        <Image src={betterGamerImg} alt="Better Gamer coach search page" class="w-full h-auto rounded-lg" />
+      </div>
+
+      <div class="explain-box max-w-[54rem] mx-auto mt-8">
+        <h3 class="explain-title">2. Better Gamer</h3>
+        <h4 class="explain-h4">Better Gamer offers a wider variety of games and coaches</h4>
+        <p class="explain-p">Better Gamer has same feature like Metafy.</p>
+        <h4 class="explain-h4">The price is based on the coach's experience</h4>
+        <p class="explain-p">
+          The pricing is not flat or subscription-based; it varies depending on
+          the coach's gaming experience.
+        </p>
+        <h4 class="explain-h4">The website has simple explanation, design and nice illustration</h4>
+        <p class="explain-p">
+          The website is simple, with minimal text and a dark color scheme, added
+          by a subtle background. Small illustrations assist users in navigating
+          and understanding how it works.
+        </p>
+      </div>
+
+      <div class="mt-12">
+        <Image src={howItWorksImg} alt="Better Gamer how it works section" class="w-full h-auto rounded-lg" />
+      </div>
+
+      <div class="max-w-[54rem] mx-auto mt-12">
+        <h3 class="case-h4">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6.5L18 12l-5.5 5.5"></path></svg>
+          </span>
+          User interviews
+        </h3>
+        <p class="case-p">
+          Since Parabled operates in both the U.S. and Europe, we focused on
+          recruiting:
+        </p>
+        <ul class="case-list">
+          <li>10 participants from the U.S. and European countries.</li>
+          <li>Age: between 17 - 30 years old.</li>
+          <li>
+            Preferably 5 students who had previously used our platform and 5 new
+            users who enjoy playing online game.
+          </li>
+        </ul>
+        <p class="case-p">Here are some insights we observed:</p>
+        <ul class="case-list">
+          <li>
+            5 out of 5 potential users were not willing to pay for the plan if
+            there was no clear benefit to what they would receive.
+          </li>
+          <li>
+            3 out of 5 existing students would consider continuing the
+            subscription because they liked the coaching and the coaches.
+          </li>
+          <li>
+            2 out of 5 potential users wondered if other esports would be offered
+            in the future.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Define user's needs -->
+      <section id="needs" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
+        <p class="case-label">Define user's needs</p>
+        <h2 class="case-h2">Synthesize the empathy map</h2>
+        <p class="case-p">
+          During the interview process, we noticed similar patterns among both
+          potential and existing students.
+        </p>
+
+        <div class="mt-8 space-y-3 text-center">
+          <p class="quote-text italic">"I would like more details on what each subscription plan offers."</p>
+          <p class="quote-text italic">"I don't like when information is cluttered with too much text."</p>
+          <p class="quote-text italic">"Are all classes hosted on Discord or on the website?"</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
+          <div class="quote-sky">
+            <h3 class="sky-h3">After signing up..</h3>
+            <p class="sky-text">
+              for the subscription, it didn't direct me to Discord to join other
+              members.
+            </p>
+            <p class="sky-meta">-- Klaus, existing student, 17, Germany</p>
+          </div>
+          <div class="quote-sky">
+            <h3 class="sky-h3">I love coaching..</h3>
+            <p class="sky-text">
+              session, but the website doesn't clarify whether I could use a free
+              trial or not.
+            </p>
+            <p class="sky-meta">-- Riley, Esports player, 25, U.S.</p>
+          </div>
+          <div class="quote-sky md:col-span-2 md:max-w-[30rem] md:mx-auto md:w-full">
+            <h3 class="sky-h3">I want to see a list of...</h3>
+            <p class="sky-text">
+              all coaches. I currently can only view the founder's team.
+            </p>
+            <p class="sky-meta">-- Sam, free trial member, 28, U.S.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="mt-12">
+        <Image src={empathyMapImg} alt="Parabled empathy map" class="w-full h-auto" />
+      </div>
+
+      <p class="text-center text-base font-semibold mt-4">Above is the empathy map.</p>
+
+      <div class="quote-lavender max-w-[54rem] mx-auto mt-10">
+        <p class="quote-text">
+          How might we design an esports coaching website that can attract
+          potential students through effective CTAs, streamline the registration
+          process on our platform, and seamlessly guide them to Discord?
+        </p>
+      </div>
+
+      <!-- Homepage ideation -->
+      <section id="homepage" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
+        <p class="case-label">Homepage ideation process</p>
+        <h2 class="case-h2">The landing page should list all the benefits</h2>
+        <p class="case-p">
+          The research results focused primarily on the benefits students would
+          like to gain after subscribing to the monthly package. Based on this, I
+          drafted two options for the landing page, both of which direct users to
+          start a free lesson.
+        </p>
+        <p class="option-caption mt-10">First option</p>
+      </section>
+
+      <div class="mt-4">
+        <Image src={firstOptionImg} alt="First homepage design option" class="w-full h-auto rounded-lg" />
+      </div>
+
+      <div class="max-w-[54rem] mx-auto mt-12">
+        <p class="option-caption">Second option</p>
+      </div>
+
+      <div class="mt-4">
+        <Image src={secondOptionImg} alt="Second homepage design option" class="w-full h-auto rounded-lg" />
+      </div>
+
+      <div class="explain-box max-w-[54rem] mx-auto mt-10">
+        <h3 class="explain-title">Explanation:</h3>
+        <p class="explain-p">
+          The two designs above share the same approach: connecting students with
+          expert coaches. However, the designers prefer to present the subtitle
+          as a quote, as indicated in the first design.
+        </p>
+        <p class="explain-p">
+          The headlines are different because the first one was requested by the
+          CEO to match the text from the previous website, while the second one
+          was drafted by me as a second choice.
+        </p>
+        <p class="explain-p">
+          Since Parabled offers a free lesson, I tried using CTAs with the text
+          <em class="font-semibold">"Claim Your Free Lesson"</em> or
+          <em class="font-semibold">"Start Your Free Lesson."</em>
+        </p>
+      </div>
+
+      <div class="max-w-[54rem] mx-auto mt-14">
+        <h3 class="case-h3">We compared our plans with others = marketing strategy?</h3>
+        <p class="case-p">
+          I'm sure many gamers listen to music through YouTube Music or Spotify,
+          which is why the co-founder asked me to compare the plan with Spotify's.
+          This inspired me to incorporate it into the content as part of our
+          engagement strategy.
+        </p>
+      </div>
+
+      <div class="mt-8">
+        <Image src={uniqueImg} alt="What makes Parabled unique section" class="w-full h-auto rounded-lg" />
+      </div>
+
+      <div class="max-w-[54rem] mx-auto mt-14">
+        <h3 class="case-h3">What services in Parabled should look like...</h3>
+        <p class="case-p">
+          We often watch long streaming videos without fully understanding the
+          players' actions and movement types. With Parabled, you can rest
+          assured—we provided detailed explanations of what pro players should do
+          in every game scenario.
+        </p>
+      </div>
+
+      <div class="mt-8">
+        <Image src={servicesImg} alt="Parabled services section" class="w-full h-auto rounded-lg" />
+      </div>
+
+      <div class="max-w-[54rem] mx-auto mt-14">
+        <h3 class="case-h3">Let's add an additional button!</h3>
+        <p class="case-p">
+          The call to action is an additional feature located at the bottom of the
+          homepage, near the footer. I took the title from the previous website
+          and considered expanding on it for the second design.
+        </p>
+        <p class="option-caption mt-8">Previous design</p>
+      </div>
+
+      <div class="mt-4">
+        <Image src={previousDesignImg} alt="Previous services design" class="w-full h-auto rounded-lg" />
+      </div>
+
+      <div class="max-w-[54rem] mx-auto mt-10">
+        <p class="option-caption">Current design</p>
+      </div>
+
+      <div class="mt-4">
+        <Image src={currentDesignImg} alt="Current call-to-action design" class="w-full h-auto rounded-lg" />
+      </div>
+
+      <!-- Subscription plan -->
+      <section id="subscription" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
+        <p class="case-label">Ideation - Subscription plan</p>
+        <h2 class="case-h2">The subscription process should be simple and seamless</h2>
+        <p class="case-p">
+          With an enhanced design and clearer explanations, the subscription
+          process can offer a seamless experience.
+        </p>
+        <p class="case-p">
+          I added the monthly hours to the live classroom and coaching section to
+          help students understand how much time they should dedicate to becoming
+          a pro gamer.
+        </p>
+      </section>
+
+      <div class="mt-8">
+        <Image src={subscriptionImg} alt="Parabled subscription plans" class="w-full h-auto rounded-lg" />
+      </div>
+
+      <!-- Prototype -->
+      <section id="prototype" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
+        <p class="case-label">Current prototype</p>
+        <h2 class="case-h2">Current live website</h2>
+        <p class="case-p">
+          Due to Webflow's limitations, we couldn't implement the design created
+          above on the landing page. However, the design worked well on the other
+          sections.
+        </p>
+        <p class="case-p">
+          Despite these limitations, we continued to iterate on the design and
+          content, with our designers creatively adding moving backgrounds to give
+          the website a more dynamic and 'alive' feel.
+        </p>
+      </section>
+
+      <div class="mt-8">
+        <Image src={prototypeGif} alt="Parabled live website prototype walkthrough" class="w-full h-auto rounded-lg" loading="lazy" />
+      </div>
+
+      <!-- Usability testing -->
+      <section id="testing" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
+        <p class="case-label">Usability testing using Maze</p>
+        <h2 class="case-h2">Results were unexpected!</h2>
+        <p class="case-p">After the revamp, we were ready to test it with users.</p>
+        <p class="case-p">
+          We used Maze to conduct usability testing for our homepage. These were
+          the key points that 12 users (5 esports players and 7 non-esports
+          players) found most interesting:
+        </p>
+        <ul class="case-list italic">
+          <li>People liked the idea of a free lesson.</li>
+          <li>
+            The clean layout and staff quotes intrigued them and made them want
+            to learn more.
+          </li>
+        </ul>
+      </section>
+
+      <div class="mt-6">
+        <Image src={testingImg} alt="Maze results: what interested users most" class="w-full h-auto" />
+      </div>
+
+      <div class="max-w-[54rem] mx-auto mt-12">
+        <h3 class="case-h3">Users expected to see more details before deciding to subscribe</h3>
+        <p class="case-p">
+          As we are still new, we don't have much in the way of social proof or
+          staff achievements. However, we will consider this for the next
+          iteration.
+        </p>
+        <p class="case-p">
+          The positive takeaway was that users clearly understood all the details
+          we provided on the website,
+          <em class="font-semibold">including the services, subscription plans, and testimonials.</em>
+        </p>
+      </div>
+
+      <div class="mt-8">
+        <Image src={expectationsImg} alt="Maze results: details users expected" class="w-full h-auto" />
+      </div>
+
+      <div class="max-w-[54rem] mx-auto mt-12">
+        <h3 class="case-h3">Mission accomplished! 🎉</h3>
+        <p class="case-p">
+          I felt relieved upon seeing the results from the subscription page.
+          Users understood that each plan offers different services and their
+          expectations regarding the number of learning hours were met.
+        </p>
+        <p class="case-p">
+          These were the results of what triggered users to subscribe to our plan:
+        </p>
+      </div>
+
+      <div class="mt-6">
+        <Image src={missionImg} alt="Reasons users subscribed to a plan" class="w-full h-auto" />
+      </div>
+
+      <!-- What I learned -->
+      <section id="learned" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
+        <p class="case-label">What I learned</p>
+        <h2 class="case-h2">Challenges made me better!</h2>
+        <p class="case-p">
+          I faced a few challenges when trying to create better-written content
+          for the esports website.
+        </p>
+
+        <h3 class="case-h4 mt-10">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6.5L18 12l-5.5 5.5"></path></svg>
+          </span>
+          My background isn't from esports
+        </h3>
+        <p class="case-p">
+          Although I play some games, I still need to learn what esports looks
+          like and put myself in the shoes of pro gamers.
+        </p>
+
+        <h3 class="case-h4 mt-10">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6.5L18 12l-5.5 5.5"></path></svg>
+          </span>
+          Collaborate more with founders team
+        </h3>
+        <p class="case-p">
+          I worked mainly with founders who were a bit picky about the wording or
+          statements related to esports, but I managed it. That's why I always
+          provided multiple options for each page.
+        </p>
+
+        <h3 class="case-h4 mt-10">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6.5L18 12l-5.5 5.5"></path></svg>
+          </span>
+          Usability testing doesn't end after development
+        </h3>
+        <p class="case-p">
+          We need to keep iterating on design and content. I always find ways to
+          listen to feedback from users and the team.
+        </p>
+
+        <h3 class="case-h4 mt-10">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6.5L18 12l-5.5 5.5"></path></svg>
+          </span>
+          UX writing is not about writing only
+        </h3>
+        <p class="case-p">
+          Initially, I thought UX writing was just about text, but it's much more
+          than that. We need to adjust the content based on accessibility
+          principles and collaborative design. UX writers work closely with
+          designers to ensure that text and design elements complement each other.
+        </p>
+      </section>
+
+      <!-- What's next -->
+      <section id="next" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
+        <p class="case-label">What's next</p>
+        <h2 class="case-h2">Revamping company's branding</h2>
+        <p class="case-p">
+          The CEO and Co-Founder decided to change the company name to Savicore
+          due to a copyright issue. As part of this, they also rebranded the
+          entire font style and color scheme. I am also involved in this project,
+          and I will include updates in my future case study.
+        </p>
+      </section>
+    </div>
+
+    <!-- More fun projects -->
+    <section class="w-full max-w-[80rem] mx-auto px-6 lg:px-[7.5rem] mt-20 lg:mt-28 mb-16">
+      <h2
+        class="w-full text-center text-[2rem] xl:text-[3rem] font-bold leading-[1.1] text-[#020202] mb-10 lg:mb-14"
+        style="font-family: 'Playfair Display', serif;"
+      >
+        🎉 More fun projects! <span class="hidden sm:inline">🎉</span>
+      </h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8 items-start">
+        {
+          otherProjects.map((project) => (
+            <a href={project.href} class="group flex flex-col">
+              <div class="w-full rounded-xl overflow-hidden bg-[#f5f3ff]">
+                <Image src={project.img} alt={project.title} class="w-full h-auto object-contain" />
+              </div>
+              <p class="text-[#2f0bff] text-base mt-4 mb-1">{project.subtitle}</p>
+              <h3 class="text-2xl font-bold mb-2 text-[#020202]" style="font-family: 'Playfair Display', serif;">
+                {project.title}
+              </h3>
+              <p class="italic text-base mb-2">{project.desc}</p>
+              <span class="text-[#2f0bff] font-semibold underline">Read case study</span>
+            </a>
+          ))
+        }
+      </div>
     </section>
-    <Footer />
-    <div class="block w-full h-20"></div>
-    <SectionNav />
+  </main>
+  <Footer />
+  <div class="block w-full h-20"></div>
+  <SectionNav
+    sections={[
+      { id: "overview", label: "Overview" },
+      { id: "research", label: "Research" },
+      { id: "needs", label: "User needs" },
+      { id: "homepage", label: "Homepage" },
+      { id: "subscription", label: "Subscription" },
+      { id: "prototype", label: "Prototype" },
+      { id: "testing", label: "Testing" },
+      { id: "learned", label: "Learned" },
+      { id: "next", label: "Next" },
+    ]}
+  />
 </Layout>
+
+<style>
+  .case-label {
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #2f0bff;
+    margin-bottom: 0.5rem;
+    font-family: "Playfair Display", serif;
+  }
+
+  .case-h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 1.75rem;
+    line-height: 1.3;
+    font-weight: 700;
+    color: #020202;
+    margin-bottom: 1.25rem;
+  }
+
+  @media (min-width: 1024px) {
+    .case-h2 { font-size: 2rem; }
+  }
+
+  .case-h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 1.35rem;
+    line-height: 1.4;
+    font-weight: 700;
+    color: #020202;
+    margin-bottom: 0.6rem;
+  }
+
+  .case-h4 {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 1.2rem;
+    line-height: 1.45;
+    font-weight: 700;
+    color: #020202;
+    margin-bottom: 0.6rem;
+  }
+
+  .case-p {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: #020202;
+    margin-bottom: 1rem;
+  }
+
+  @media (min-width: 1024px) {
+    .case-p { font-size: 1.125rem; }
+  }
+
+  .case-list {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  @media (min-width: 1024px) {
+    .case-list { font-size: 1.125rem; }
+  }
+
+  .case-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 0.4rem;
+    background: #2f0bff;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+
+  .case-arrow svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .quote-blue,
+  .quote-lavender {
+    border-radius: 0.9rem;
+    padding: 1.75rem 1.75rem 1.75rem 1.5rem;
+    color: #020202;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  @media (min-width: 1024px) {
+    .quote-blue,
+    .quote-lavender {
+      padding: 2.25rem 2.5rem;
+      font-size: 1.0625rem;
+    }
+  }
+
+  .quote-blue { background: #aae5fe; }
+  .quote-lavender {
+    background: #dad4fe;
+    position: relative;
+    padding-left: 3.25rem;
+  }
+
+  .quote-lavender::before {
+    content: "\201C";
+    position: absolute;
+    left: 1rem;
+    top: 1.1rem;
+    font-family: "Playfair Display", serif;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: #2f0bff;
+  }
+
+  @media (min-width: 1024px) {
+    .quote-lavender { padding-left: 5.5rem; }
+    .quote-lavender::before { left: 2.25rem; top: 1.9rem; font-size: 4rem; }
+  }
+  .quote-blue--centered { text-align: center; }
+
+  .quote-h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 1.5rem;
+    line-height: 1.35;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .quote-text {
+    font-family: "Playfair Display", serif;
+    font-size: 1.25rem;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 1024px) {
+    .quote-text { font-size: 1.4rem; }
+  }
+
+  .quote-sky {
+    background: #aae5fe;
+    border-radius: 0.6rem;
+    padding: 1.5rem 1.75rem;
+    color: #020202;
+  }
+
+  .sky-h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 1.6rem;
+    line-height: 1.3;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .sky-text {
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 0.6rem;
+  }
+
+  .sky-meta {
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .explain-box {
+    border: 1px solid rgba(47, 11, 255, 0.45);
+    border-radius: 0.75rem;
+    padding: 1.75rem;
+    background: #fff;
+  }
+
+  @media (min-width: 1024px) {
+    .explain-box { padding: 2rem 2.25rem; }
+  }
+
+  .explain-title {
+    font-family: "Playfair Display", serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .explain-h4 {
+    font-family: "Open Sans", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-top: 1.1rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .explain-p {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    margin-bottom: 0.35rem;
+  }
+
+  .option-caption {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #020202;
+  }
+</style>
