@@ -1,34 +1,1152 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Navbar from '../../components/Navbar.astro';
-import Footer from '../../components/Footer.astro';
-import Overview from '../../components/brightwaste/Overview.astro';
-import Emphatize from '../../components/brightwaste/Emphatize.astro';
-import Define from '../../components/brightwaste/Define.astro';
-import Ideate from '../../components/brightwaste/Ideate.astro';
-import Prototype from '../../components/brightwaste/Prototype.astro';
-import Test from '../../components/brightwaste/Test.astro';
-import BottomNav from '../../components/brightwaste/BottomNav.astro';
-import SectionNav from '../../components/SectionNav.astro';
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+import SectionNav from "../../components/SectionNav.astro";
+
+import heroImg from "../../assets/brightwaste/brightwaste.png";
+import woodImg from "../../assets/brightwaste/brightwaste-wood.png";
+import offerupImg from "../../assets/brightwaste/brightwaste-offerup.png";
+import personaImg from "../../assets/brightwaste/brightwaste-persona.png";
+import journeyImg from "../../assets/brightwaste/brightwaste-customer-journey.png";
+import journeyTableImg from "../../assets/brightwaste/brightwaste-customer-journey-2.png";
+import flowchartImg from "../../assets/brightwaste/brightwaste-flowchart.png";
+import featuresImg from "../../assets/brightwaste/brightwaste-our-feature.png";
+import colorImg from "../../assets/brightwaste/brightwaste-color-choices.png";
+import landingImg from "../../assets/brightwaste/brightwaste-ui-1.png";
+import howItWorksImg from "../../assets/brightwaste/brightwaste-ui-2.png";
+import iteration1Img from "../../assets/brightwaste/brightwaste-product-upload.png";
+import iteration2Img from "../../assets/brightwaste/brightwaste-product-upload-2.png";
+import iteration3Img from "../../assets/brightwaste/brightwaste-product-upload-3.png";
+import finalScreensImg from "../../assets/brightwaste/brightwaste-mockup.png";
+import awardImg from "../../assets/brightwaste/brightwaste-award.png";
+
+import videoLanding from "../../assets/brightwaste/video-brightswate-landing.gif";
+import videoOffer from "../../assets/brightwaste/video-brightswate-offer.gif";
+import videoStore from "../../assets/brightwaste/video-brightswate-store.gif";
+
+import savicoreImg from "../../assets/savicore/hero.png";
+import groceryImg from "../../assets/home/container-desktop-grocery-go.png";
+
+const award = "\u{1F973} Courier Hacks Winner \u{1F973}";
+const funTitle = "\u{1F389} More fun projects! \u{1F389}";
+
+const prototypeUrl =
+  "https://www.figma.com/proto/BVjg4cfTl9a6DMbHrPfzJt/Courier-Hackathon-Design?page-id=54%3A796&node-id=54-798&node-type=frame&viewport=645%2C896%2C0.11&t=e43rqfLhXEXdZCVZ-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=54%3A798";
+const developmentUrl = "https://github.com/beatrixcendana/BrightWaste-App";
+
+const otherProjects = [
+  {
+    title: "Savicore",
+    subtitle: "Web | Mobile | UX Design | UX Writing",
+    desc: "Optimize the checkout, dashboard, and group coaching registration process to target 50 subscribers per month.",
+    img: savicoreImg,
+    href: "/works/savicore",
+  },
+  {
+    title: "Grocery Go",
+    subtitle: "Mobile | UX Design | UX Writing",
+    desc: "An iOS shopping app that automatically scans items in a customer's offline grocery cart, successfully increased shop revenue by 25%.",
+    img: groceryImg,
+    href: "/works/grocery-go",
+  },
+];
 ---
 
 <Layout
   title="BrightWaste — UX Case Study"
-  description="BrightWaste case study: designing a waste-management product from empathy and definition through ideation, prototyping and usability testing."
+  description="BrightWaste case study: a sustainable marketplace web app that lets people sell used items to a shop or upcycle them for a better price — first place and public favorite at Courier Hacks."
 >
-    <Navbar />
-    <main>
-       <Overview />
-     <Emphatize />
-       <Define />
+  <Navbar />
+  <main class="main w-full overflow-x-hidden">
+    <!-- Hero -->
+    <div class="w-full max-w-[80rem] mx-auto px-6 lg:px-[7.5rem] pt-2 lg:pt-4">
+      <h1
+        class="w-full text-center text-[2.25rem] lg:text-[3rem] leading-[1.15] font-bold text-[#020202]"
+        style="font-family: 'Playfair Display', serif;"
+      >
+        BrightWaste Sustainable Web App
+      </h1>
+      <p class="w-full text-center mt-4 text-lg lg:text-2xl font-bold text-[#020202]" style="font-family: 'Playfair Display', serif;">
+        {award}
+      </p>
+      <p class="w-full text-center max-w-[56rem] mx-auto mt-4 text-lg lg:text-2xl leading-relaxed">
+        A Sustainable Marketplace Website that can give people options either to
+        <em class="font-semibold">sell the used items directly to the shop</em> or to
+        <em class="font-semibold">upcycle and sell it for a better price</em>.
+      </p>
+    </div>
 
-       <Ideate />
+    <div class="w-full mt-10 lg:mt-14">
+      <Image src={heroImg} alt="BrightWaste website on a laptop and tablet" class="w-full h-auto" loading="eager" />
+    </div>
 
-       <Prototype />
-       <Test />
-       <!-- <BottomNav /> -->
-    </main>
-    <Footer />
-    <div class="block w-full h-20"></div>
-    <SectionNav />
+    <div class="w-full max-w-[80rem] mx-auto px-6 lg:px-[7.5rem]">
+      <!-- Meta -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-8 max-w-[60rem] mx-auto mt-14 lg:mt-20 text-center">
+        <div class="flex flex-col items-center">
+          <svg class="w-10 h-10 mb-3" viewBox="0 0 24 24" fill="none" stroke="#020202" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="8" r="3.2"></circle>
+            <path d="M3.2 20c0-3.2 2.6-5.6 5.8-5.6s5.8 2.4 5.8 5.6"></path>
+            <circle cx="17.5" cy="9.5" r="2.4"></circle>
+            <path d="M15.4 14.9c2.7.2 4.8 2.2 4.8 5.1"></path>
+          </svg>
+          <h2 class="text-lg tracking-[0.08em] font-semibold uppercase" style="font-family: 'Playfair Display', serif;">Team</h2>
+          <p class="mt-2 text-base leading-relaxed max-w-[17rem]">2 developers, and myself as a UX Designer and UX Writer</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <svg class="w-10 h-10 mb-3" viewBox="0 0 24 24" fill="none" stroke="#020202" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v5.3l3.6 2.1"></path>
+          </svg>
+          <h2 class="text-lg tracking-[0.08em] font-semibold uppercase" style="font-family: 'Playfair Display', serif;">Duration</h2>
+          <p class="mt-2 text-base">Oct 2022 - Mar 2023</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <svg class="w-10 h-10 mb-3" viewBox="0 0 24 24" fill="none" stroke="#020202" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 4.5l14.5 14.5"></path>
+            <path d="M19 4.5L4.5 19"></path>
+            <path d="M6.8 3.2l2.4 2.4-3.6 3.6-2.4-2.4 3.6-3.6z"></path>
+            <path d="M17.2 20.8l-2.4-2.4 3.6-3.6 2.4 2.4-3.6 3.6z"></path>
+          </svg>
+          <h2 class="text-lg tracking-[0.08em] font-semibold uppercase" style="font-family: 'Playfair Display', serif;">Tools</h2>
+          <p class="mt-2 text-base">Figma, Github,<br />Visual Studio Code</p>
+        </div>
+      </div>
+
+      <!-- Overview -->
+      <section id="overview" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
+        <p class="case-label">Overview</p>
+        <h2 class="case-h2">Analyze the goal of BrightWaste</h2>
+        <p class="case-p">
+          Our main goal was to encourage people to live sustainably and earn more
+          money at the same time. The idea of recycling has been a trend since
+          years ago. The question is, does it work?
+        </p>
+        <p class="case-p">Based on the research,</p>
+
+        <div class="quote-lavender mt-8">
+          <p class="quote-text">
+            About 110 million glass bottles are thrown away and only one-third get
+            recycled. <span class="not-italic">-- weforum.org</span>
+          </p>
+        </div>
+
+        <p class="case-p mt-8">
+          It could be easier to sell the used item for a lower price, but instead
+          of doing so,
+        </p>
+        <h3 class="case-h2">Why don't we...</h3>
+        <p class="case-p italic">
+          get our creativity going and turn it into something more meaningful and
+          can have more value to it?
+        </p>
+        <p class="case-p italic">
+          It doesn't only impact the earth; also, we can contribute to the economy
+          cycle.
+        </p>
+        <p class="case-p">That's why we provided...</p>
+
+        <div class="quote-blue mt-8">
+          <h3 class="quote-h3">Brightwaste</h3>
+          <p>
+            ...which helps people to
+            <em class="font-semibold">get plenty of ideas on how to recycle</em> their
+            stuff and lets the potential seller get notified
+            <em class="font-semibold">when they can sell the products for a better price</em>.
+          </p>
+        </div>
+      </section>
+
+      <!-- Idea vs user perspective -->
+      <section id="perspective" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
+        <p class="case-label">Idea vs. user perspective</p>
+        <h2 class="case-h2">Inspiration behind the project</h2>
+        <p class="case-p">
+          I love to do DIY in my free time. So, I went to a materials store close
+          to my area, Lacey, WA, US, to buy wood to build my new shelf. I was
+          disappointed with the furniture waste left in the store. At that time,
+          I got a chance to interview
+          <em class="font-semibold">two people that were shoppers</em>.
+        </p>
+
+        <div class="quote-lavender mt-8">
+          <p class="quote-text">
+            Question: <strong>Tell me how you reuse the materials (furniture, glass bottle) at home.</strong>
+          </p>
+        </div>
+
+        <p class="case-p mt-8">And it was shocking to listen to their answers:</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+          <div class="quote-sky">
+            <h3 class="sky-h3">I didn't do...</h3>
+            <p class="sky-text">
+              anything to it. I just place in the closet or storage and threw it
+              after few years.
+            </p>
+            <p class="sky-meta">-- Jason, 20, student</p>
+          </div>
+          <div class="quote-sky">
+            <h3 class="sky-h3">I sold it...</h3>
+            <p class="sky-text">
+              in OfferUp for cheaper price or tossed it in the waste dump.
+            </p>
+            <p class="sky-meta">-- Sasha, 52, housewife</p>
+          </div>
+          <div class="explain-box md:col-span-2 md:max-w-[30rem] md:mx-auto md:w-full">
+            <h3 class="sky-h3">At shop, we usually..</h3>
+            <p class="sky-text">
+              sell it for cheaper price. However, we wish we could have a workshop
+              or place where we can collect these woods and repurpose them.
+            </p>
+            <p class="sky-meta">-- Worker at Home Depot, 35</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="mt-10">
+        <Image src={woodImg} alt="New wood sold at the materials store" class="w-full h-auto rounded-lg" />
+      </div>
+      <p class="text-center text-base mt-4">The illustration above shows new wood that is sold in store.</p>
+
+      <!-- More research -->
+      <section id="research" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
+        <p class="case-label">More research</p>
+        <h2 class="case-h2">Were there any competitive analysis we should worry about?</h2>
+
+        <h3 class="case-h4 mt-8">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6.5L18 12l-5.5 5.5"></path></svg>
+          </span>
+          OfferUp and Facebook Marketplace
+        </h3>
+
+        <div class="explain-box mt-4">
+          <h4 class="explain-h4 mt-0">Pros:</h4>
+          <ul class="case-list">
+            <li>Cheaper price.</li>
+            <li>Browse items in just a few minutes from your phone.</li>
+          </ul>
+          <h4 class="explain-h4">Cons:</h4>
+          <p class="explain-p">
+            Meeting in a public location can have safety issues due to the risk of
+            meeting strangers. You might also encounter unreliable buyers or
+            sellers.
+          </p>
+        </div>
+      </section>
+
+      <div class="mt-8">
+        <Image src={offerupImg} alt="OfferUp website and app" class="w-full h-auto rounded-lg" />
+      </div>
+
+      <div class="max-w-[54rem] mx-auto mt-10">
+        <p class="case-p">
+          In our search for the best upcycling apps, we explored some alternatives
+          like Depop and Refinery. Here's what we discovered:
+        </p>
+
+        <h3 class="case-h4 mt-8">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6.5L18 12l-5.5 5.5"></path></svg>
+          </span>
+          Depop and Refinery
+        </h3>
+
+        <div class="explain-box mt-4">
+          <h4 class="explain-h4 mt-0">Pros:</h4>
+          <ul class="case-list">
+            <li>The website is straightforward.</li>
+            <li>Can negotiate the price.</li>
+          </ul>
+          <h4 class="explain-h4">Cons:</h4>
+          <ul class="case-list">
+            <li>Shipping cost issue.</li>
+          </ul>
+        </div>
+
+        <p class="case-p mt-8">
+          Due to the <em class="font-semibold">limited amount of time</em>, we
+          didn't develop app-based platform. Instead, we focused on
+          <em class="font-semibold">creating a desktop view</em>, as it simplifies
+          the listing process.
+        </p>
+        <p class="case-p">
+          Regarding the item condition issue, we wanted the shop to provide an
+          estimated fair price. However, the final price may be subject to change
+          upon inspection of the item at the shop.
+        </p>
+
+        <h3 class="case-h3 mt-12">Second interview sparked more ideas</h3>
+        <p class="case-p">
+          We ended up interviewing two people from the last interview in the
+          material store, despite time constraints. These were the follow-up
+          questions we asked them:
+        </p>
+
+        <div class="explain-box mt-6">
+          <h4 class="explain-h4 mt-0">How is/was your experience getting rid of the unwanted items?</h4>
+          <p class="explain-p">
+            Answers can vary from selling the item, giving it away for free, or
+            holding a garage sale. These answers were just my assumption.
+          </p>
+        </div>
+        <div class="explain-box mt-6">
+          <h4 class="explain-h4 mt-0">Are you planning to move anytime soon?</h4>
+          <p class="explain-p">
+            Luckily, we found the perfect users who were planning to move out soon
+            and wanted to get rid of their unwanted items.
+          </p>
+        </div>
+
+        <h3 class="case-h4 mt-12">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6.5L18 12l-5.5 5.5"></path></svg>
+          </span>
+          First user: Jason, 20, student
+        </h3>
+        <p class="case-p">
+          Jason planned to move back to his hometown of Texas after attending
+          college at the University of Washington Tacoma. He was creative and had
+          experience with DIY projects, often refurbishing used products for his
+          personal use. His expectations were:
+        </p>
+        <ul class="case-list">
+          <li>To earn more money from selling his used table and sofa.</li>
+          <li>
+            To clear out the items he wouldn't be taking with him, as he had up to
+            a month to move out.
+          </li>
+        </ul>
+      </div>
+
+      <div class="mt-8">
+        <Image src={personaImg} alt="Persona: Jason, recent graduate" class="w-full h-auto rounded-lg" />
+      </div>
+
+      <div class="max-w-[54rem] mx-auto mt-12">
+        <h3 class="case-h4">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6.5L18 12l-5.5 5.5"></path></svg>
+          </span>
+          Second user: Sasha, 52, housewife
+        </h3>
+        <p class="case-p">
+          She wasn't as creative as Jason, but her son was. She mentioned that she
+          was moving to a new apartment in another state and needed to get rid of a
+          lot of furniture and kitchen appliances. She always had trouble disposing
+          of unwanted items, especially broken or used ones. Her expectations were:
+        </p>
+        <ul class="case-list">
+          <li>Easily dispose of unwanted items using our website.</li>
+          <li>
+            Connect with buyers (preferably in nearby stores) and receive good
+            offers for used or upcycled items.
+          </li>
+          <li>Simplify and secure the transaction process.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8">
+        <Image src={journeyImg} alt="Sasha's customer journey line" class="w-full h-auto rounded-lg" />
+      </div>
+
+      <div class="max-w-[54rem] mx-auto mt-12">
+        <h3 class="case-h3">Customer journey</h3>
+        <p class="case-p">
+          Based on the research, I have curated the results into two types of
+          customer journeys: specific and general. This allows us to understand
+          what to expect for the features to be developed from both a broad and
+          targeted perspective.
+        </p>
+      </div>
+
+      <div class="mt-8">
+        <Image src={journeyTableImg} alt="Customer journey map for registration, transaction and confirmation" class="w-full h-auto" />
+      </div>
+
+      <!-- Brainstorming -->
+      <section id="flowchart" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
+        <p class="case-label">Brainstorming</p>
+        <h2 class="case-h2">Flowchart of BrightWaste</h2>
+        <p class="case-p">
+          I created a flowchart to help all the team members clearly communicate,
+          understood our goal and how we achieved it. We used
+          <em class="font-semibold">Firebase</em> to connect to the database when a
+          user signs up. We used <em class="font-semibold">Courier API</em> to
+          notify users through email.
+        </p>
+
+        <div class="explain-box mt-6">
+          <h4 class="explain-h4 mt-0">Register an account</h4>
+          <ul class="case-list">
+            <li>
+              Users can register their accounts as usual, but due to time
+              constraints and for easier development, we initially focused on
+              building the Gmail sign-up version.
+            </li>
+          </ul>
+        </div>
+        <div class="explain-box mt-5">
+          <h4 class="explain-h4 mt-0">Landing page</h4>
+          <ul class="case-list">
+            <li>
+              After registration, users will be directed to the landing page, where
+              they can learn about what BrightWaste offers.
+            </li>
+          </ul>
+        </div>
+        <div class="explain-box mt-5">
+          <h4 class="explain-h4 mt-0">Deal starts</h4>
+          <ul class="case-list">
+            <li>
+              Users can initiate a deal or start a transaction by completing the
+              upload form. The store location will be detected based on proximity
+              to the user's location
+            </li>
+          </ul>
+        </div>
+        <div class="explain-box mt-5">
+          <h4 class="explain-h4 mt-0">Few options to start an offer</h4>
+          <ul class="case-list">
+            <li>
+              The user has a few options: they can either sell the item directly,
+              wait to upcycle it into a better product, or save the offer for later
+              if they choose.
+            </li>
+          </ul>
+        </div>
+        <div class="explain-box mt-5">
+          <h4 class="explain-h4 mt-0">Two cases here</h4>
+          <ul class="case-list">
+            <li>
+              If the user chooses to upcycle, they can retrieve the saved offer,
+              resubmit it, and the system will notify the store about the offer.
+            </li>
+            <li>
+              Alternatively, the user can sell it directly without needing to
+              upcycle, and the store will contact them within a few days to proceed
+              with the transaction process.
+            </li>
+          </ul>
+        </div>
+        <div class="explain-box mt-5">
+          <h4 class="explain-h4 mt-0">Store decides</h4>
+          <ul class="case-list">
+            <li>The store can then decide whether to accept the offer or not.</li>
+          </ul>
+        </div>
+        <div class="explain-box mt-5">
+          <h4 class="explain-h4 mt-0">Resubmit or done?</h4>
+          <ul class="case-list">
+            <li>
+              If the store doesn't accept the offer, the user can resubmit it to
+              another store. If the store accepts, they can proceed to the next
+              transaction. We haven't finalized the shipping fee yet, as it depends
+              on how the store wants to handle it. For now, it's just a concept.
+            </li>
+          </ul>
+        </div>
+
+        <p class="case-p mt-6 text-sm">***</p>
+        <p class="case-p italic">
+          After the transaction, the confirmation waiting time varies depending on
+          the store, typically taking around 3 days. In the future, our system will
+          be able to notify the store if they respond too slowly or fail to respond
+          within the 3-day period. We should also account for public holidays when
+          the store may be closed.
+        </p>
+      </section>
+
+      <div class="mt-8">
+        <Image src={flowchartImg} alt="BrightWaste flowchart from seller sign up to store notification" class="w-full h-auto" />
+      </div>
+
+      <!-- Ideation -->
+      <section id="ideation" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
+        <p class="case-label">Ideation</p>
+        <h2 class="case-h2">The features</h2>
+        <p class="case-p">Our features included:</p>
+
+        <h3 class="case-h4 mt-8">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6.5L18 12l-5.5 5.5"></path></svg>
+          </span>
+          Safe transaction
+        </h3>
+        <p class="case-p">
+          Transactions will no longer be allowed outside the store or in hidden
+          areas to prevent scams and ensure safety.
+        </p>
+
+        <h3 class="case-h4 mt-8">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6.5L18 12l-5.5 5.5"></path></svg>
+          </span>
+          Sharpen your creativity plus earn $$!
+        </h3>
+        <p class="case-p">
+          Improving a product can be a great way to earn money and learn new
+          skills. If you can enhance its value, you can often sell it for a higher
+          price.
+        </p>
+
+        <h3 class="case-h4 mt-8">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6.5L18 12l-5.5 5.5"></path></svg>
+          </span>
+          And more... check below
+        </h3>
+      </section>
+
+      <div class="mt-8">
+        <Image src={featuresImg} alt="BrightWaste features: safe transaction, upcycling, seller notification, promo and blog" class="w-full h-auto" />
+      </div>
+
+      <!-- UI focus -->
+      <section id="ui" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
+        <p class="case-label">UI focus</p>
+        <h2 class="case-h2">The design system</h2>
+        <h3 class="case-h3 mt-6">Color choices:</h3>
+        <ul class="case-list">
+          <li>
+            Blue and green: These colors reflect our logo and represent earth in
+            general.
+          </li>
+          <li>
+            Black (#323232): This is used exclusively for text elements, ensuring
+            optimal readability.
+          </li>
+        </ul>
+
+        <h3 class="case-h3 mt-8">
+          The button comes in different variations to make it easier to distinguish
+          between different functionalities.
+        </h3>
+        <ul class="case-list">
+          <li>
+            Regular Shape (Join Us, Find Out): This is the primary button style,
+            used for navigation bars and landing pages. It serves as a clear Call to
+            Action (CTA).
+          </li>
+          <li>
+            Curved Shape (Sign Up): Used exclusively for the signup experience,
+            prioritizing aesthetics.
+          </li>
+          <li>
+            Gradient Button: This button offers a choice between logging in or
+            registering.
+          </li>
+        </ul>
+      </section>
+
+      <div class="mt-8">
+        <Image src={colorImg} alt="BrightWaste color palette, buttons and typography" class="w-full h-auto" />
+      </div>
+
+      <!-- UI and content focus -->
+      <section id="content" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
+        <p class="case-label">UI and content focus</p>
+        <h2 class="case-h2">Focusing to add value to landing page is a key</h2>
+        <p class="case-p">
+          The landing page should serve as a way to engage the audience with
+          BrightWaste's mission. I wanted the design to be fresh, and on the first
+          page, users should have the option to view available products in their
+          area.
+        </p>
+
+        <h3 class="case-h3 mt-8">Rough draft (2 options):</h3>
+        <ul class="case-list">
+          <li>
+            Get higher value for your used materials and help earth to reduce the
+            waste and people to contribute to economy grow.
+          </li>
+          <li>
+            Get higher value for your used materials and help earth to reduce the
+            waste and help society to contribute to economy grow.
+          </li>
+        </ul>
+
+        <h3 class="case-h3 mt-8">Final draft for home page text:</h3>
+        <div class="quote-blue mt-4">
+          <h3 class="quote-h3">Get higher value...</h3>
+          <p class="italic">
+            for your used materials and help earth to reduce the waste and lead
+            society to a brighter future.
+          </p>
+        </div>
+
+        <h3 class="case-h3 mt-8">The navbar explanations:</h3>
+        <ul class="case-list">
+          <li>How It Works: This section explains the process step-by-step.</li>
+          <li>
+            All Items (upcoming feature): Discover a curated selection of popular
+            items available in various locations. Enable your location to view items
+            near you.
+          </li>
+          <li>
+            DIY Blog: Join our community and explore sustainable articles and
+            stories.
+          </li>
+        </ul>
+      </section>
+
+      <div class="mt-8">
+        <Image src={landingImg} alt="BrightWaste landing page design" class="w-full h-auto rounded-lg" />
+      </div>
+
+      <div class="max-w-[54rem] mx-auto mt-12">
+        <h3 class="case-h3">Explain the steps</h3>
+        <p class="case-p">
+          We want the users to know how to utilize our website to earn income and,
+          at the same time, contribute to earth.
+        </p>
+        <p class="case-p italic">
+          I want to create a flow that looks like a marketplace so users or
+          audiences can easily pick up the idea or how the sales work. The
+          additional icons represent the step they need to take to get started on
+          BrightWaste.
+        </p>
+      </div>
+
+      <div class="mt-8">
+        <Image src={howItWorksImg} alt="BrightWaste how it works section" class="w-full h-auto rounded-lg" />
+      </div>
+
+      <div class="max-w-[54rem] mx-auto mt-12">
+        <h3 class="case-h3">Quick video of the landing page</h3>
+        <p class="case-p">
+          Due to time constraints, I designed the product in a simplified manner.
+          However, I ensured that it includes all the essential features users
+          would expect in the initial version.
+        </p>
+      </div>
+
+      <div class="mt-6">
+        <Image src={videoLanding} alt="Landing page walkthrough" class="w-full h-auto rounded-lg" loading="lazy" />
+      </div>
+
+      <div class="max-w-[54rem] mx-auto mt-12">
+        <h3 class="case-h3">Make offer in few steps...</h3>
+        <p class="case-p">
+          For the video prototype, we utilized Google accounts (connected to
+          Firebase) to create offers. In the future, we plan to expand our
+          capabilities to include other social media platforms, such as Facebook.
+        </p>
+      </div>
+
+      <div class="mt-6">
+        <Image src={videoOffer} alt="Making an offer walkthrough" class="w-full h-auto rounded-lg" loading="lazy" />
+      </div>
+
+      <div class="max-w-[54rem] mx-auto mt-14">
+        <h3 class="case-h3">E-commerce style in our website</h3>
+        <p class="case-label mt-3">Iteration 1</p>
+        <p class="case-p">
+          For users who wish to upload their products, I positioned the categories
+          on the left side. Users can directly complete the product upload form.
+          When a user hovers over a product type, they will see the corresponding
+          category name.
+        </p>
+      </div>
+
+      <div class="mt-8">
+        <Image src={iteration1Img} alt="Iteration 1 product upload form with categories on the left" class="w-full h-auto" />
+      </div>
+
+      <div class="max-w-[54rem] mx-auto mt-14">
+        <h3 class="case-h3">However, concern happened...</h3>
+        <p class="case-label mt-3">Iteration 2</p>
+        <p class="case-p">
+          After consulting with our developers, they indicated that it would not be
+          feasible to develop the first iteration within the current timeframe due
+          to skill limitations.
+        </p>
+        <p class="case-p">
+          I also had the opportunity to discuss the first iteration with three
+          users. However, they expressed confusion regarding the placement. As a
+          result, I decided to revise the concept.
+        </p>
+
+        <h3 class="case-h4 mt-8">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6.5L18 12l-5.5 5.5"></path></svg>
+          </span>
+          I implemented a tracker button to monitor user page activity.
+        </h3>
+        <p class="case-p">
+          The trackers offer two options: 'Describe,' a general upload form for
+          item descriptions, and 'Get Choices,' which provides options for selling
+          directly to the store or upcycling and selling later.
+        </p>
+      </div>
+
+      <div class="mt-8">
+        <Image src={iteration2Img} alt="Iteration 2 product upload form with progress tracker" class="w-full h-auto" />
+      </div>
+
+      <div class="max-w-[54rem] mx-auto mt-14">
+        <h3 class="case-h4">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6.5L18 12l-5.5 5.5"></path></svg>
+          </span>
+          Next: Select your preferred stores.
+        </h3>
+        <p class="case-p">
+          Once users complete the form, the system will utilize the Google Maps API
+          to determine the nearest store to their location.
+        </p>
+      </div>
+
+      <div class="mt-6">
+        <Image src={videoStore} alt="Selecting a nearby store walkthrough" class="w-full h-auto rounded-lg" loading="lazy" />
+      </div>
+
+      <div class="max-w-[54rem] mx-auto mt-12">
+        <h3 class="case-h4">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6.5L18 12l-5.5 5.5"></path></svg>
+          </span>
+          To conclude...
+        </h3>
+        <p class="case-p">
+          Users need to follow two pathways to submit an offer to the store.
+        </p>
+
+        <div class="explain-box explain-box--purple mt-6">
+          <h4 class="explain-h4 mt-0">First option: Describe the item as details as possible</h4>
+          <p class="explain-p">
+            Similar to Amazon or Alibaba, we implemented an e-commerce feature that
+            allows users to describe the items they wish to sell.
+          </p>
+        </div>
+
+        <div class="explain-box explain-box--purple mt-6">
+          <h4 class="explain-h4 mt-0">Second, get two choices...</h4>
+          <p class="explain-p">
+            <strong>First option:</strong> Users can skip the upcycling process by
+            clicking here. However, this will result in a lower offer price.
+          </p>
+          <p class="explain-p">
+            <strong>Second option:</strong> <strong>Ready to sell?</strong> Click
+            "Submit Offer" to finalize your offer after upcycling.
+            <strong>Need more time?</strong> Click "Save" to store user's
+            transaction details. We'll include DIY upcycling steps and estimated
+            selling prices for user's reference. Once user has finished upcycling,
+            user can easily return and submit their offer.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <Image src={iteration3Img} alt="Getting choices between selling directly or upcycling" class="w-full h-auto" />
+      </div>
+
+      <div class="mt-8">
+        <Image src={finalScreensImg} alt="Final BrightWaste screens: landing page, product upload form and register" class="w-full h-auto" />
+      </div>
+
+      <!-- Multitasking -->
+      <section id="multitasking" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
+        <p class="case-label">Multitasking</p>
+        <h2 class="case-h2">Learn as a designer and developer!</h2>
+        <p class="case-p">
+          Due to time constraints, I took on the role of front-end developer (minor
+          task only). Please feel free to review the prototype and development
+          progress on GitHub.
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4 mt-8">
+          <a
+            href={prototypeUrl}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex justify-center items-center px-8 py-4 rounded-xl bg-[#2f0bff] text-white text-xl font-bold shadow-lg hover:bg-[#2408c4] transition-colors"
+            style="font-family: 'Playfair Display', serif;"
+          >
+            View prototype
+          </a>
+          <a
+            href={developmentUrl}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex justify-center items-center px-8 py-4 rounded-xl bg-[#f43f5e] text-white text-xl font-bold shadow-lg hover:bg-[#e11d48] transition-colors"
+            style="font-family: 'Playfair Display', serif;"
+          >
+            View development
+          </a>
+        </div>
+      </section>
+
+      <!-- Impact -->
+      <section id="impact" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
+        <p class="case-label">Impact</p>
+        <h2 class="case-h2">Reviews about the website (in general) and campaign video</h2>
+        <p class="case-p">
+          While we were unable to conduct a formal usability test, we gathered
+          feedback from those around us regarding our progress. I also got a chance
+          to create a campaign video that you can check below.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mt-10">
+          <div>
+            <h3 class="case-h2">So stunning!</h3>
+            <p class="case-p italic">
+              "The website idea with the animation on campaign video make it look
+              stunning! Keep it up!"
+            </p>
+            <p class="case-p">— Sara L., 28</p>
+          </div>
+          <div>
+            <h3 class="case-h2">So thorough!</h3>
+            <p class="case-p italic">
+              "The writeup is so thorough! I really like the challenges that you
+              mentioned, especially building a scenario for this project."
+            </p>
+            <p class="case-p">— Shreya, 24, Developer Advocate @Courier</p>
+          </div>
+          <div class="md:col-span-2 md:max-w-[34rem] md:mx-auto">
+            <h3 class="case-h2">Simple design!</h3>
+            <p class="case-p italic">
+              "I appreciate how the design and idea remind me that even the smallest
+              actions can contribute to caring for the Earth."
+            </p>
+            <p class="case-p">— Sara L., 28</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- The end -->
+      <section id="result" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
+        <p class="case-label">The end?</p>
+        <h2 class="case-h2">We earned best results but...</h2>
+        <p class="case-p">There's still a long way to go!</p>
+        <p class="case-p">
+          We are excited to share that we won
+          <em class="font-semibold">first place</em> and
+          <em class="font-semibold">public favorite</em> in the hackathon based on
+          the design, ideas, and campaign video we made!
+        </p>
+      </section>
+
+      <div class="mt-8">
+        <Image src={awardImg} alt="Devpost Courier Hacks winner page" class="w-full h-auto rounded-lg" />
+      </div>
+
+      <div class="mt-10 relative w-full aspect-video rounded-xl overflow-hidden">
+        <iframe
+          class="absolute inset-0 w-full h-full"
+          src="https://www.youtube.com/embed/NcczyOx6WaQ"
+          title="BrightWaste campaign video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+      </div>
+
+      <!-- What we learned -->
+      <section id="learned" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
+        <p class="case-label">What we learned</p>
+        <h2 class="case-h2">We learned...</h2>
+
+        <div class="explain-box explain-box--purple mt-6">
+          <h4 class="explain-h4 mt-0">Intervention is important</h4>
+          <p class="explain-p">
+            I believe that when a developer builds a product, there may be issues
+            with spacing and alignment. In such cases, I would request to be added
+            as a collaborator so I can directly add comments or fix the issues.
+            This intervention only arises during hackathons due to time constraints.
+          </p>
+        </div>
+        <div class="explain-box explain-box--purple mt-6">
+          <h4 class="explain-h4 mt-0">Finding idea is hard but...</h4>
+          <p class="explain-p">
+            When an idea proves successful, I always aim to maximize its benefits
+            for a wider audience.
+          </p>
+        </div>
+        <div class="explain-box explain-box--purple mt-6">
+          <h4 class="explain-h4 mt-0">It's impossible to solve all problems within short amount of time</h4>
+          <p class="explain-p">
+            While our idea is well-developed, we still need to address the crucial
+            issue of shipping costs. Due to time constraints, we haven't been able
+            to delve into this aspect in detail yet.
+          </p>
+        </div>
+      </section>
+
+      <!-- Future -->
+      <section id="future" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
+        <p class="case-label">Future says...</p>
+        <h2 class="case-h2">What's next?</h2>
+        <ul class="case-list">
+          <li>
+            Contact potential partners, shops, or investors that want to work with us
+            to develop this.
+          </li>
+          <li>
+            Keep iterating the design concept and add important features, such as,
+            shipping cost and store admin pages.
+          </li>
+          <li>
+            We may continue the project early next year, after securing additional
+            funding and recruiting more developers.
+          </li>
+          <li>
+            Expand the platform to include features that help users discover local
+            workshops providing innovative approaches to reducing household waste.
+          </li>
+          <li>Resolve the problem with shipping costs.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- More fun projects -->
+    <section class="w-full max-w-[80rem] mx-auto px-6 lg:px-[7.5rem] mt-20 lg:mt-28 mb-16">
+      <h2
+        class="w-full text-center text-[2rem] xl:text-[3rem] font-bold leading-[1.1] text-[#020202] mb-10 lg:mb-14"
+        style="font-family: 'Playfair Display', serif;"
+      >
+        {funTitle}
+      </h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8 items-start">
+        {
+          otherProjects.map((project) => (
+            <a href={project.href} class="group flex flex-col">
+              <div class="w-full rounded-xl overflow-hidden bg-[#f5f3ff]">
+                <Image src={project.img} alt={project.title} class="w-full h-auto object-contain" />
+              </div>
+              <p class="text-[#2f0bff] text-base mt-4 mb-1">{project.subtitle}</p>
+              <h3 class="text-2xl font-bold mb-2 text-[#020202]" style="font-family: 'Playfair Display', serif;">
+                {project.title}
+              </h3>
+              <p class="italic text-base mb-2">{project.desc}</p>
+              <span class="text-[#2f0bff] font-semibold underline">Read case study</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <div class="block w-full h-20"></div>
+  <SectionNav
+    sections={[
+      { id: "overview", label: "Overview" },
+      { id: "perspective", label: "Perspective" },
+      { id: "research", label: "Research" },
+      { id: "flowchart", label: "Flowchart" },
+      { id: "ideation", label: "Ideation" },
+      { id: "ui", label: "UI focus" },
+      { id: "content", label: "Content" },
+      { id: "multitasking", label: "Multitasking" },
+      { id: "impact", label: "Impact" },
+      { id: "result", label: "Result" },
+      { id: "learned", label: "Learned" },
+      { id: "future", label: "Future" },
+    ]}
+  />
 </Layout>
+
+<style>
+  .case-label {
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #2f0bff;
+    margin-bottom: 0.5rem;
+    font-family: "Playfair Display", serif;
+  }
+
+  .case-h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 1.75rem;
+    line-height: 1.3;
+    font-weight: 700;
+    color: #020202;
+    margin-bottom: 1rem;
+  }
+
+  @media (min-width: 1024px) {
+    .case-h2 { font-size: 2rem; }
+  }
+
+  .case-h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 1.35rem;
+    line-height: 1.4;
+    font-weight: 700;
+    color: #020202;
+    margin-bottom: 0.6rem;
+  }
+
+  .case-h4 {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 1.2rem;
+    line-height: 1.45;
+    font-weight: 700;
+    color: #020202;
+    margin-bottom: 0.6rem;
+  }
+
+  .case-p {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: #020202;
+    margin-bottom: 1rem;
+  }
+
+  @media (min-width: 1024px) {
+    .case-p { font-size: 1.125rem; }
+  }
+
+  .case-list {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  @media (min-width: 1024px) {
+    .case-list { font-size: 1.125rem; }
+  }
+
+  .case-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 0.4rem;
+    background: #2f0bff;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+
+  .case-arrow svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .quote-blue,
+  .quote-lavender {
+    border-radius: 0.9rem;
+    padding: 1.75rem 1.75rem 1.75rem 1.5rem;
+    color: #020202;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  @media (min-width: 1024px) {
+    .quote-blue,
+    .quote-lavender {
+      padding: 2.25rem 2.5rem;
+      font-size: 1.0625rem;
+    }
+  }
+
+  .quote-blue { background: #aae5fe; }
+
+  .quote-lavender {
+    background: #dad4fe;
+    position: relative;
+    padding-left: 3.25rem;
+  }
+
+  .quote-lavender::before {
+    content: "\201C";
+    position: absolute;
+    left: 1rem;
+    top: 1.1rem;
+    font-family: "Playfair Display", serif;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: #2f0bff;
+  }
+
+  @media (min-width: 1024px) {
+    .quote-lavender { padding-left: 5.5rem; }
+    .quote-lavender::before { left: 2.25rem; top: 1.9rem; font-size: 4rem; }
+  }
+
+  .quote-h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 1.5rem;
+    line-height: 1.35;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .quote-text {
+    font-family: "Playfair Display", serif;
+    font-size: 1.25rem;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 1024px) {
+    .quote-text { font-size: 1.4rem; }
+  }
+
+  .quote-sky {
+    background: #aae5fe;
+    border-radius: 0.6rem;
+    padding: 1.5rem 1.75rem;
+    color: #020202;
+  }
+
+  .sky-h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 1.6rem;
+    line-height: 1.3;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .sky-text {
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 0.6rem;
+  }
+
+  .sky-meta {
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .explain-box {
+    border: 1px solid #38bdf8;
+    border-radius: 0.75rem;
+    padding: 1.5rem 1.75rem;
+    background: #fff;
+  }
+
+  .explain-box--purple { border-color: #2f0bff; }
+
+  .explain-title {
+    font-family: "Playfair Display", serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+
+  .explain-h4 {
+    font-family: "Open Sans", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-top: 1rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .explain-p {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    margin-bottom: 0.4rem;
+  }
+</style>
