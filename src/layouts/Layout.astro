@@ -10,7 +10,7 @@ export interface Props {
 
 const {
   title,
-  description = "Beatrix Intan Cendana is a senior content strategist and UX writer with 5+ years of experience in multilingual content, data-driven localization and AI content systems. Previously at Alibaba Group, where she drove a 2.49% lift in purchase conversion.",
+  description = "Beatrix Intan Cendana is a senior content strategist and UX writer with 5+ years of experience in multilingual content, data-driven localization and AI content systems, with a 2.49% lift in purchase conversion.",
   image = "/og-image.png",
   noindex = false,
 } = Astro.props;
@@ -86,7 +86,7 @@ const ogType = canonical.pathname === "/" ? "website" : "article";
       url: site.origin,
       image: new URL("/og-image.png", site).href,
       description: "Senior content strategist and UX writer specializing in multilingual content, data-driven localization and AI content systems.",
-      worksFor: { "@type": "Organization", name: "Alibaba Group" },
+      // worksFor hidden for now: { "@type": "Organization", name: "Alibaba Group" },
       knowsAbout: ["UX Writing", "Content Strategy", "Localization", "Content Design", "AI Content Systems"],
     })} />
 

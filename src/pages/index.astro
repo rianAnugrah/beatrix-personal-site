@@ -7,7 +7,8 @@ import ContainerSavicore from '../components/home/ContainerSavicore.astro';
 import TrustedBy from '../components/home/TrustedBy.astro';
 import WhatPeopleSay from '../components/home/WhatPeopleSay.astro';
 import ContainerParabled from '../components/home/ContainerParabled.astro';
-import ContainerAlibaba from '../components/home/ContainerAlibaba.astro';
+// Alibaba hidden for now — uncomment to bring the card back.
+// import ContainerAlibaba from '../components/home/ContainerAlibaba.astro';
 import OtherProjects from '../components/home/OtherProjects.astro';
 
 
@@ -16,12 +17,12 @@ import OtherProjects from '../components/home/OtherProjects.astro';
 
 <Layout
     title="Beatrix Intan Cendana — Content Strategist & UX Writer"
-    description="Portfolio of Beatrix Intan Cendana, senior content strategist and UX writer with 5+ years in multilingual content, localization and AI content systems. Previously at Alibaba Group."
+    description="Portfolio of Beatrix Intan Cendana, senior content strategist and UX writer with 5+ years in multilingual content, localization and AI content systems, with a 2.49% lift in purchase conversion."
 >
     <Navbar />
     <main class="main w-full max-w-[800px] mx-auto lg:max-w-full overflow-x-hidden">
         <Hero />
-        <ContainerAlibaba />
+        {/* <ContainerAlibaba /> hidden for now */}
         <ContainerSavicore />
         <ContainerParabled />
 
