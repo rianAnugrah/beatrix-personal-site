@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
 import Footer from "../../components/Footer.astro";
+import SectionNav from "../../components/SectionNav.astro";
 
 import heroImg from "../../assets/savicore/hero.png";
 import rebrandImg from "../../assets/savicore/rebrand.png";
@@ -146,7 +147,7 @@ const otherProjects = [
       </div>
 
       <!-- Project overview -->
-      <section class="max-w-[54rem] mx-auto mt-20 lg:mt-28">
+      <section id="overview" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
         <p class="case-label">Project overview</p>
         <h2 class="case-h2">
           Focus on transitional projects as a UX designer and the sole UX writer
@@ -198,7 +199,7 @@ const otherProjects = [
       </div>
 
       <!-- Analyze the concern -->
-      <section class="max-w-[54rem] mx-auto mt-20 lg:mt-28">
+      <section id="concern" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
         <p class="case-label">Analyze the concern</p>
         <h2 class="case-h2">Analyze the student challenges through business lens</h2>
         <p class="case-p">
@@ -291,7 +292,7 @@ const otherProjects = [
       </div>
 
       <!-- Define the features -->
-      <section class="max-w-[54rem] mx-auto mt-20 lg:mt-28">
+      <section id="features" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
         <p class="case-label">Define the features</p>
         <h2 class="case-h2">Synthesize and learn from Information Architecture (IA)</h2>
         <p class="case-p">
@@ -322,7 +323,7 @@ const otherProjects = [
       </p>
 
       <!-- Define the branding -->
-      <section class="max-w-[54rem] mx-auto mt-20 lg:mt-28">
+      <section id="branding" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
         <p class="case-label">Define the branding</p>
         <h2 class="case-h2">Adjust the branding to the gaming vibes</h2>
         <p class="case-p">
@@ -345,7 +346,7 @@ const otherProjects = [
       </div>
 
       <!-- Ideation: coaching plans -->
-      <section class="max-w-[54rem] mx-auto mt-20 lg:mt-28">
+      <section id="plans" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
         <p class="case-label">Ideation - Coaching plans</p>
         <h2 class="case-h2">The subscription plan should be simple and seamless</h2>
         <p class="case-p">
@@ -372,7 +373,7 @@ const otherProjects = [
       </div>
 
       <!-- Ideation: payment page -->
-      <section class="max-w-[54rem] mx-auto mt-20 lg:mt-28">
+      <section id="payment" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
         <p class="case-label">Ideation - Payment page</p>
         <h2 class="case-h2">Ensure everything is transparent</h2>
         <p class="case-p">
@@ -402,7 +403,7 @@ const otherProjects = [
       </div>
 
       <!-- Ideation: dashboard -->
-      <section class="max-w-[54rem] mx-auto mt-20 lg:mt-28">
+      <section id="dashboard" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
         <p class="case-label">Ideation - Dashboard</p>
         <h2 class="case-h2">Explore all class perks right from the dashboard</h2>
         <p class="case-p">
@@ -421,7 +422,7 @@ const otherProjects = [
       </div>
 
       <!-- Ideation: class schedule -->
-      <section class="max-w-[54rem] mx-auto mt-20 lg:mt-28">
+      <section id="schedule" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
         <p class="case-label">Ideation - Class schedule</p>
         <h2 class="case-h2">Explore categories tailored to student's needs</h2>
         <p class="case-p">
@@ -518,7 +519,7 @@ const otherProjects = [
       </div>
 
       <!-- What's next -->
-      <section class="max-w-[54rem] mx-auto mt-20 lg:mt-28">
+      <section id="next" class="max-w-[54rem] mx-auto mt-20 lg:mt-28 scroll-mt-6">
         <p class="case-label">What's next</p>
         <h2 class="case-h2">We still wanted to do more but..</h2>
         <p class="case-p">
@@ -574,6 +575,20 @@ const otherProjects = [
     </section>
   </main>
   <Footer />
+  <div class="block w-full h-20"></div>
+  <SectionNav
+    sections={[
+      { id: "overview", label: "Overview" },
+      { id: "concern", label: "Concern" },
+      { id: "features", label: "Features" },
+      { id: "branding", label: "Branding" },
+      { id: "plans", label: "Plans" },
+      { id: "payment", label: "Payment" },
+      { id: "dashboard", label: "Dashboard" },
+      { id: "schedule", label: "Schedule" },
+      { id: "next", label: "Next" },
+    ]}
+  />
 </Layout>
 
 <style>

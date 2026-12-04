@@ -1,152 +1,144 @@
 ---
-import Dropdown from "../Dropdown.astro";
+interface SectionLink {
+  id: string;
+  label: string;
+}
 
+interface Props {
+  /** Sections of the current case study, in page order. */
+  sections?: SectionLink[];
+}
 
+const defaultSections: SectionLink[] = [
+  { id: "overview", label: "Overview" },
+  { id: "emphatize", label: "Empathize" },
+  { id: "define", label: "Define" },
+  { id: "ideate", label: "Ideate" },
+  { id: "prototype", label: "Prototype" },
+  { id: "test", label: "Test" },
+];
+
+const { sections = defaultSections } = Astro.props;
 ---
 
-
 <style>
-    /* Additional styles for the progress bar */
-    .progress-bar {
-        position: fixed;
-        
-        left: 0;
-        z-index: 20;
-        height: 4px;
-        background-color: #2f0bff; /* Tailwind's blue-500 */
-        transition: width 0.1s ease;
-    }
+  .section-link {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    border: 1px solid transparent;
+    border-radius: 0.25rem;
+    color: #020202;
+    padding: 0.15rem 0.75rem;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .section-link:hover {
+    color: #2f0bff;
+  }
+
+  .section-link.is-active {
+    border-color: #020202;
+  }
+
+  .progress-bar {
+    position: fixed;
+    left: 0;
+    z-index: 20;
+    height: 4px;
+    background-color: #2f0bff;
+    transition: width 0.1s ease;
+  }
 </style>
 
-
-
-
+<nav
+  aria-label="Case study sections"
+  class="fixed bottom-0 z-20 left-0 right-0 hidden md:flex justify-center items-center gap-0.5 bg-white border-t border-gray-200 py-3 xl:py-2 px-2 overflow-x-auto"
+>
+  {
+    sections.map((section) => (
+      <a
+        href={`#${section.id}`}
+        class="section-link text-[0.8rem] xl:text-base"
+        data-nav-section={section.id}
+      >
+        {section.label}
+      </a>
+    ))
+  }
+</nav>
 
 <div
-  class="fixed text-base md:text-sm bottom-0 z-20 left-0 right-0 hidden md:flex justify-center items-center bg-white border-t border-gray-200 py-8  xl:py-4"
->
-  <a
-    href="#overview"
-    class="scroll-to-section text-[#020202] hover:text-[#2f0bff] transition-colors duration-300 px-4 py-0"
-    data-target="overview">Overview</a
-  >
-  <a
-    href="#emphatize"
-    class="scroll-to-section text-[#020202] hover:text-[#2f0bff] transition-colors duration-300 px-4 py-0"
-    data-target="emphatize">Empathize</a
-  >
-  <a
-    href="#define"
-    class="scroll-to-section text-[#020202] hover:text-[#2f0bff] transition-colors duration-300 px-4 py-0"
-    data-target="define">Define</a
-  >
-  <a
-    href="#ideate"
-    class="scroll-to-section text-[#020202] hover:text-[#2f0bff] transition-colors duration-300 px-4 py-0"
-    data-target="ideate">Ideate</a
-  >
-  <a
-    href="#prototype"
-    class="scroll-to-section text-[#020202] hover:text-[#2f0bff] transition-colors duration-300 px-4 py-0"
-    data-target="prototype">Prototype</a
-  >
-  <a
-    href="#test"
-    class="scroll-to-section text-[#020202] hover:text-[#2f0bff] transition-colors duration-300 px-4 py-0"
-    data-target="test">Test</a
-  >
-</div>
-
-<!-- <div
-  class="fixed bottom-0 z-20 left-0 right-0 flex md:hidden justify-center items-start bg-white border-t border-gray-200 px-4 h-[3rem]"
->
-
-
-  <div class=" w-full relative">
-    <div   role="button" class="h-10 w-full text-left flex justify-between items-center" id="sectionButton">
-      <span>Overview</span>
-    </div>
-    <svg xmlns="http://www.w3.org/2000/svg" id="chevron-icon" class="h-5 w-5 transition-transform duration-300 chevron-icon absolute right-4 bottom-3" viewBox="0 0 20 20" fill="currentColor">
-      <path fill-rule="evenodd" d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z" clip-rule="evenodd" />
-    </svg>
-    <div
-      tabindex="0"
-      id="dropdownMenu"
-      class="bg-white flex  flex-col  z-[1] w-screen -left-4 m-0  bottom-[calc(3rem_-_8px)] absolute border"
-    >
-      <a
-        href="#overview"
-        class="scroll-to-section text-[#020202] hover:text-[#2f0bff] transition-colors duration-300 px-4 py-4"
-        data-target="overview">Overview</a
-      >
-      <a
-        href="#emphatize"
-        class="scroll-to-section text-[#020202] hover:text-[#2f0bff] transition-colors duration-300 px-4 py-4"
-        data-target="emphatize">Empathize</a
-      >
-      <a
-        href="#define"
-        class="scroll-to-section text-[#020202] hover:text-[#2f0bff] transition-colors duration-300 px-4 py-4"
-        data-target="define">Define</a
-      >
-      <a
-        href="#ideate"
-        class="scroll-to-section text-[#020202] hover:text-[#2f0bff] transition-colors duration-300 px-4 py-4"
-        data-target="ideate">Ideate</a
-      >
-      <a
-        href="#prototype"
-        class="scroll-to-section text-[#020202] hover:text-[#2f0bff] transition-colors duration-300 px-4 py-4"
-        data-target="prototype">Prototype</a
-      >
-      <a
-        href="#test"
-        class="scroll-to-section text-[#020202] hover:text-[#2f0bff] transition-colors duration-300 px-4 py-4"
-        data-target="test">Test</a
-      >
-    </div>
-  </div>
-</div> -->
-
-
-<div class="progress-bar hidden md:block md:bottom-[5rem] xl:bottom-[3.1rem]" id="progressBar"></div>
-
-
-
+  class="progress-bar hidden md:block bottom-[3.4rem] xl:bottom-[2.9rem]"
+  id="progressBar"
+></div>
 
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-  const dropdownButton = document.getElementById('sectionButton');
-  const dropdownMenu = document.getElementById('dropdownMenu');
-  const chevronIcon = document.getElementById('chevron-icon');
+  document.addEventListener("DOMContentLoaded", () => {
+    const links = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>("[data-nav-section]")
+    );
+    if (!links.length) return;
 
-  function closeDropdown() {
-    dropdownMenu.classList.add('hidden');
-    chevronIcon.classList.remove('rotate-90');
-    }
+    const targets = links
+      .map((link) => ({
+        link,
+        id: link.dataset.navSection as string,
+        el: document.getElementById(link.dataset.navSection as string),
+      }))
+      .filter((item) => item.el);
 
-  // Close dropdown on page load
-    closeDropdown();
+    const setActive = (id: string) => {
+      links.forEach((link) => {
+        const isActive = link.dataset.navSection === id;
+        link.classList.toggle("is-active", isActive);
+        if (isActive) {
+          link.setAttribute("aria-current", "true");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
 
-  dropdownButton.addEventListener('click', (event) => {
-    event.stopPropagation();
-    dropdownMenu.classList.toggle('hidden');
-    chevronIcon.classList.toggle('rotate-90');
+    const updateActive = () => {
+      // A section becomes active once its top passes a third of the viewport.
+      const line = window.innerHeight * 0.35;
+      let current = targets[0]?.id ?? "";
+
+      for (const target of targets) {
+        if (!target.el) continue;
+        if (target.el.getBoundingClientRect().top <= line) {
+          current = target.id;
+        }
+      }
+
+      // At the very bottom, highlight the last section.
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2
+      ) {
+        current = targets[targets.length - 1]?.id ?? current;
+      }
+
+      if (current) setActive(current);
+    };
+
+    links.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const id = link.dataset.navSection as string;
+        const target = document.getElementById(id);
+        if (!target) return;
+
+        event.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - 16;
+        window.scrollTo({ top, behavior: "smooth" });
+        setActive(id);
+        history.replaceState(null, "", `#${id}`);
+      });
     });
 
-  // Close dropdown when clicking outside
-    document.addEventListener('click', closeDropdown);
-
-  // Close dropdown when clicking on a menu item
-    dropdownMenu.addEventListener('click', (event) => {
-  if (event.target.tagName === 'A') {
-    closeDropdown();
-    }
-  });
-
-  // Prevent dropdown from closing when clicking inside the menu
-    dropdownMenu.addEventListener('click', (event) => {
-  event.stopPropagation();
-  });
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", updateActive);
+    updateActive();
   });
 </script>

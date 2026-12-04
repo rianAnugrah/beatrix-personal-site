@@ -229,12 +229,13 @@ import logoImage from "../assets/Logo.png"; // Make sure to add your image to th
   };
 
   function updateScrollProgress() {
+    const progressBar = document.getElementById("progressBar");
+    if (!progressBar) return;
     const totalHeight =
       document.documentElement.scrollHeight - window.innerHeight;
     const scrollPosition = window.scrollY;
     const scrollPercentage = (scrollPosition / totalHeight) * 100;
 
-    const progressBar = document.getElementById("progressBar");
     progressBar.style.width = scrollPercentage + "%";
   }
 </script>
