@@ -1,0 +1,730 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+
+import heroImg from "../../assets/savicore/hero.png";
+import rebrandImg from "../../assets/savicore/rebrand.png";
+import oldSiteImg from "../../assets/savicore/old-site.png";
+import iaImg from "../../assets/savicore/ia.png";
+import brandingImg from "../../assets/savicore/branding.png";
+import plansImg from "../../assets/savicore/plans.png";
+import paymentImg from "../../assets/savicore/payment.png";
+import dashboardImg from "../../assets/savicore/dashboard.png";
+import scheduleLecturesImg from "../../assets/savicore/schedule-lectures.png";
+import scheduleGroupImg from "../../assets/savicore/schedule-group.png";
+import bookingImg from "../../assets/savicore/booking.png";
+
+import brightwasteImg from "../../assets/home/container-desktop-brightwaste.png";
+import groceryImg from "../../assets/home/container-desktop-grocery-go.png";
+
+const otherProjects = [
+  {
+    title: "BrightWaste",
+    subtitle: "Web | UX Design | UX Writing",
+    desc: "A sustainable marketplace website that offers users the option to either sell used items or upcycle them.",
+    img: brightwasteImg,
+    href: "/works/brightwaste",
+  },
+  {
+    title: "Grocery Go",
+    subtitle: "Mobile | UX Design | UX Writing",
+    desc: "An iOS shopping app that automatically scans items in a customer's offline grocery cart, successfully increased shop revenue by 25%.",
+    img: groceryImg,
+    href: "/works/grocery-go",
+  },
+];
+---
+
+<Layout
+  title="Savicore — Registration & Scheduling Flow"
+  description="Savicore UX case study: designing and writing the registration, payment and group coaching scheduling flow for an esports coaching platform serving 250+ students monthly."
+>
+  <Navbar />
+  <main class="main w-full overflow-x-hidden">
+    <!-- Hero -->
+    <div class="w-full max-w-[80rem] mx-auto px-6 lg:px-[7.5rem] pt-2 lg:pt-4">
+      <h1
+        class="w-full text-center text-[2.25rem] lg:text-[3rem] leading-[1.15] font-bold text-[#020202]"
+        style="font-family: 'Playfair Display', serif;"
+      >
+        Savicore: Registration &amp; Scheduling Flow
+      </h1>
+      <p class="w-full text-center max-w-[54rem] mx-auto mt-5 text-lg lg:text-2xl leading-relaxed">
+        Create a seamless path from digital dashboard to esport group coaching
+        for 250+ students monthly.
+      </p>
+    </div>
+
+    <div class="w-full mt-10 lg:mt-12">
+      <Image
+        src={heroImg}
+        alt="Savicore registration and scheduling screens on desktop, tablet and mobile"
+        class="w-full h-auto"
+        loading="eager"
+      />
+    </div>
+
+    <div class="w-full max-w-[80rem] mx-auto px-6 lg:px-[7.5rem]">
+      <!-- Project meta -->
+      <div
+        class="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-8 max-w-[60rem] mx-auto mt-14 lg:mt-20 text-center"
+      >
+        <div class="flex flex-col items-center">
+          <svg
+            class="w-10 h-10 mb-3"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#020202"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="9" cy="8" r="3.2"></circle>
+            <path d="M3.2 20c0-3.2 2.6-5.6 5.8-5.6s5.8 2.4 5.8 5.6"></path>
+            <circle cx="17.5" cy="9.5" r="2.4"></circle>
+            <path d="M15.4 14.9c2.7.2 4.8 2.2 4.8 5.1"></path>
+          </svg>
+          <h2
+            class="text-lg tracking-[0.08em] font-semibold uppercase text-[#020202]"
+            style="font-family: 'Playfair Display', serif;"
+          >
+            Team
+          </h2>
+          <p class="mt-2 text-base leading-relaxed max-w-[17rem]">
+            Lead UX Designer, 2 Developers, and myself as a UX Designer/Writer
+          </p>
+        </div>
+        <div class="flex flex-col items-center">
+          <svg
+            class="w-10 h-10 mb-3"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#020202"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v5.3l3.6 2.1"></path>
+          </svg>
+          <h2
+            class="text-lg tracking-[0.08em] font-semibold uppercase text-[#020202]"
+            style="font-family: 'Playfair Display', serif;"
+          >
+            Duration
+          </h2>
+          <p class="mt-2 text-base">Mar - Sep 2025</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <svg
+            class="w-10 h-10 mb-3"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#020202"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 4.5l14.5 14.5"></path>
+            <path d="M19 4.5L4.5 19"></path>
+            <path d="M6.8 3.2l2.4 2.4-3.6 3.6-2.4-2.4 3.6-3.6z"></path>
+            <path d="M17.2 20.8l-2.4-2.4 3.6-3.6 2.4 2.4-3.6 3.6z"></path>
+          </svg>
+          <h2
+            class="text-lg tracking-[0.08em] font-semibold uppercase text-[#020202]"
+            style="font-family: 'Playfair Display', serif;"
+          >
+            Tools
+          </h2>
+          <p class="mt-2 text-base">Figma, Monday.com, GitHub</p>
+        </div>
+      </div>
+
+      <!-- Project overview -->
+      <section class="max-w-[54rem] mx-auto mt-20 lg:mt-28">
+        <p class="case-label">Project overview</p>
+        <h2 class="case-h2">
+          Focus on transitional projects as a UX designer and the sole UX writer
+        </h2>
+        <p class="case-p">
+          As the only UX writer on the team, I didn't just write and review
+          content for prototypes. I also jumped into design whenever our
+          designers were swamped with bigger projects. Wearing both hats pushed
+          me to think beyond words and really shape the user experience for
+          scheduling and group coaching.
+        </p>
+
+        <div class="quote-blue mt-8">
+          <h3 class="quote-h3">The project was from previous website...</h3>
+          <p>
+            Our website has been rebranded with a fresh design system and a new
+            name due to a copyright issue. The previous brand was Parabled and
+            the new name was Savicore.
+          </p>
+          <h3 class="quote-h3 mt-6">Savicore's mission:</h3>
+          <p>
+            Savicore's mission was to help more students interested in esports,
+            especially <em>League of Legends</em>, expand their capabilities and
+            skills to become pro gamers.
+          </p>
+        </div>
+      </section>
+
+      <!-- Rebrand -->
+      <div class="max-w-[52rem] mx-auto mt-14">
+        <Image
+          src={rebrandImg}
+          alt="Parabled logo evolving into the Savicore logo"
+          class="w-full h-auto mix-blend-multiply"
+        />
+      </div>
+
+      <p class="case-p max-w-[54rem] mx-auto mt-10">
+        We already had a live website, but we needed to expand it further to
+        provide students with a better coaching experience. Our website only
+        offered coaching plans, which led to our core "How might we" question:
+      </p>
+
+      <div class="quote-blue quote-blue--centered max-w-[54rem] mx-auto mt-8">
+        <p class="quote-text">
+          How might we bridge the gap between a student's dashboard and their
+          professional growth through better coaching registration flows?
+        </p>
+      </div>
+
+      <!-- Analyze the concern -->
+      <section class="max-w-[54rem] mx-auto mt-20 lg:mt-28">
+        <p class="case-label">Analyze the concern</p>
+        <h2 class="case-h2">Analyze the student challenges through business lens</h2>
+        <p class="case-p">
+          As we scaled, we gathered student feedback (10 students across Brazil
+          and U.S.) through email, Discord messages, or chat. Everything was set
+          up in Discord, including communication and the way coaches shared
+          their screens with students. We wanted to be more efficient in
+          resolving scheduling issues while simultaneously promoting group
+          coaching as our main goal.
+        </p>
+        <p class="case-p">
+          The age range of students were between 18 - 24. The students' concerns
+          were primarily:
+        </p>
+
+        <div class="quote-lavender mt-8">
+          <p class="quote-text">
+            "Why must we wait for a coach to message us the next schedule?"
+            <span class="block mt-2 not-italic">– James, 20</span>
+          </p>
+          <p class="quote-text mt-8">
+            We would prefer all information to be on the website rather than
+            Discord. Discord should only be for urgent updates.
+            <span class="block mt-2 not-italic">– Alan, 18</span>
+          </p>
+        </div>
+
+        <h3 class="case-h3 mt-14">Analyze the perspectives from coaches</h3>
+        <p class="case-p">
+          Even though we didn't have many coaches, we still took their feedback
+          seriously. We interviewed three coaches <strong>who already had coaching experience</strong>
+          before joining Savicore.
+        </p>
+
+        <div class="quote-lavender mt-8">
+          <p class="quote-text">
+            "Could we limit the <strong>number of students</strong> per class so we
+            can provide <strong>a better coaching experience</strong>?"
+          </p>
+          <p class="quote-text mt-8">
+            "I won't be able to contact each student about the
+            <strong>upcoming schedule.</strong>"
+          </p>
+        </div>
+
+        <h3 class="case-h3 mt-14">Analyze the website issues</h3>
+        <p class="case-p">
+          Below is what our website looked like. The question remained: why was
+          it still causing issues even though the design looked clean?
+        </p>
+      </section>
+
+      <div class="mt-8">
+        <Image
+          src={oldSiteImg}
+          alt="The previous Parabled website, before the Savicore rebrand"
+          class="w-full h-auto rounded-xl"
+        />
+      </div>
+
+      <div class="max-w-[54rem] mx-auto mt-10">
+        <h3 class="case-h4">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h13"></path>
+              <path d="M12.5 6.5L18 12l-5.5 5.5"></path>
+            </svg>
+          </span>
+          Website didn't integrate all features
+        </h3>
+        <p class="case-p">
+          Students could only book a coaching plan, without being able to view
+          announcements or the schedules for private and group coaching.
+        </p>
+
+        <h3 class="case-h4 mt-10">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h13"></path>
+              <path d="M12.5 6.5L18 12l-5.5 5.5"></path>
+            </svg>
+          </span>
+          The payment system wasn't seamless as it should be
+        </h3>
+        <p class="case-p">
+          Since we were still on V1, we used a third-party tool for subscription
+          payments. However, it kept throwing errors and ended up costing us way
+          too much.
+        </p>
+      </div>
+
+      <!-- Define the features -->
+      <section class="max-w-[54rem] mx-auto mt-20 lg:mt-28">
+        <p class="case-label">Define the features</p>
+        <h2 class="case-h2">Synthesize and learn from Information Architecture (IA)</h2>
+        <p class="case-p">
+          We synthesized our findings into four categories. These features apply
+          to new and returning students.
+        </p>
+      </section>
+
+      <div class="mt-8">
+        <Image
+          src={iaImg}
+          alt="Information architecture diagram for the Savicore subscription and scheduling pages"
+          class="w-full h-auto"
+        />
+      </div>
+
+      <div class="quote-blue max-w-[54rem] mx-auto mt-10">
+        <p class="quote-text">
+          "You might wonder: why couldn't <strong>students pay per session</strong>
+          instead of through a subscription?"
+        </p>
+      </div>
+
+      <p class="case-p max-w-[54rem] mx-auto mt-8">
+        The answer is that we hadn't built it yet, though we were considering a
+        credit-based system for the future so students could pay per drop-in
+        instead of committing to a subscription.
+      </p>
+
+      <!-- Define the branding -->
+      <section class="max-w-[54rem] mx-auto mt-20 lg:mt-28">
+        <p class="case-label">Define the branding</p>
+        <h2 class="case-h2">Adjust the branding to the gaming vibes</h2>
+        <p class="case-p">
+          We focused heavily on dark mode because it aligns with how gamers
+          consume media and play. On dark surfaces, vibrant accent colors
+          naturally draw the eye to CTA like 'Get Started' or 'Buy Now.'
+        </p>
+        <p class="case-p">
+          Because of that decision, we had a limited palette of colors to
+          explore that would contrast well with dark mode.
+        </p>
+      </section>
+
+      <div class="mt-8">
+        <Image
+          src={brandingImg}
+          alt="Savicore design system: logo, typography, colors and button styles"
+          class="w-full h-auto"
+        />
+      </div>
+
+      <!-- Ideation: coaching plans -->
+      <section class="max-w-[54rem] mx-auto mt-20 lg:mt-28">
+        <p class="case-label">Ideation - Coaching plans</p>
+        <h2 class="case-h2">The subscription plan should be simple and seamless</h2>
+        <p class="case-p">
+          This page is from <strong>Parabled's previous website.</strong>
+        </p>
+        <p class="case-p">
+          P.S. I didn't design the site—I only <strong>contributed to the content.</strong>
+        </p>
+      </section>
+
+      <div class="mt-8">
+        <Image
+          src={plansImg}
+          alt="Savicore subscription plans page with Starter, Basic and Premium tiers"
+          class="w-full h-auto"
+        />
+      </div>
+
+      <div class="quote-blue quote-blue--centered max-w-[54rem] mx-auto mt-10">
+        <p class="quote-text">
+          Across all plans, students get access to live classrooms and group
+          coaching.
+        </p>
+      </div>
+
+      <!-- Ideation: payment page -->
+      <section class="max-w-[54rem] mx-auto mt-20 lg:mt-28">
+        <p class="case-label">Ideation - Payment page</p>
+        <h2 class="case-h2">Ensure everything is transparent</h2>
+        <p class="case-p">
+          The payment page should be a place where users clearly understand how
+          much they are going to pay (with no hidden fees, of course!) and what
+          information they need to provide to register as a student.
+          <strong>Per our legal team's request, we also needed to explain why we collect specific information from students.</strong>
+        </p>
+        <p class="case-p">
+          Additionally, an FAQ section is provided for users who might be
+          confused about the plans, along with a company email address where
+          they can send further questions.
+        </p>
+        <p class="case-p">
+          <strong>The main challenges came up when</strong> I was writing the FAQ
+          content and figuring out how to ensure users clearly understood our
+          payment process.
+        </p>
+      </section>
+
+      <div class="mt-8">
+        <Image
+          src={paymentImg}
+          alt="Savicore registration, order summary, account creation and subscription policy screens"
+          class="w-full h-auto"
+        />
+      </div>
+
+      <!-- Ideation: dashboard -->
+      <section class="max-w-[54rem] mx-auto mt-20 lg:mt-28">
+        <p class="case-label">Ideation - Dashboard</p>
+        <h2 class="case-h2">Explore all class perks right from the dashboard</h2>
+        <p class="case-p">
+          After completing payment, students can access their class schedule.
+          They also get the benefit of viewing previous coaching videos in the
+          Content Library
+        </p>
+      </section>
+
+      <div class="mt-8">
+        <Image
+          src={dashboardImg}
+          alt="Savicore dashboard with the headline, call to action and news announcements highlighted"
+          class="w-full h-auto"
+        />
+      </div>
+
+      <!-- Ideation: class schedule -->
+      <section class="max-w-[54rem] mx-auto mt-20 lg:mt-28">
+        <p class="case-label">Ideation - Class schedule</p>
+        <h2 class="case-h2">Explore categories tailored to student's needs</h2>
+        <p class="case-p">
+          When scheduling a class, students can choose between lectures and
+          group coaching. My main challenge was collaborating on the UI design
+          while crafting clear, easy-to-understand booking rules.
+        </p>
+
+        <h3 class="case-h4 mt-10">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h13"></path>
+              <path d="M12.5 6.5L18 12l-5.5 5.5"></path>
+            </svg>
+          </span>
+          Class lectures cover specific topics led by specialized coaches.
+        </h3>
+        <p class="case-p">
+          The lectures don't require many rules, as anyone subscribed to our
+          plan can join according to the schedule. Because they are primarily
+          spaces for coaches to teach, students don't have many chances to speak
+          or showcase their gameplay.
+        </p>
+        <p class="case-p">
+          For UX writing, I recommended alternative options to 'Class lectures':
+        </p>
+        <ul class="case-list">
+          <li>Live classroom</li>
+          <li>Live lectures</li>
+        </ul>
+        <p class="case-p">
+          However, since 'Class lectures' is tied to specific legal
+          requirements, we had to keep it as is.
+        </p>
+      </section>
+
+      <div class="mt-8">
+        <Image
+          src={scheduleLecturesImg}
+          alt="Savicore schedule showing class lectures, live label and the class lecture filter"
+          class="w-full h-auto"
+        />
+      </div>
+
+      <div class="max-w-[54rem] mx-auto mt-14">
+        <h3 class="case-h4">
+          <span class="case-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h13"></path>
+              <path d="M12.5 6.5L18 12l-5.5 5.5"></path>
+            </svg>
+          </span>
+          Group coaching offers personalized lessons for up to 4 students.
+        </h3>
+        <p class="case-p">
+          Coaches can review students' submitted VODs and list key areas for
+          improvement in their gameplay.
+        </p>
+      </div>
+
+      <div class="quote-lavender max-w-[54rem] mx-auto mt-8">
+        <p class="quote-text">As for the group coaching rules:</p>
+        <ul class="quote-list">
+          <li>
+            If students choose to cancel a session, they can't book another one
+            for the next three days.
+          </li>
+          <li>
+            After booking a session, students can't book another one until the
+            current session is completed.
+          </li>
+          <li>Sessions are capped at 4 people (15 minutes per student).</li>
+          <li>
+            Rescheduling was unfortunately unavailable at the time due to
+            technical issues in our backlog.
+          </li>
+        </ul>
+      </div>
+
+      <div class="mt-10">
+        <Image
+          src={scheduleGroupImg}
+          alt="Savicore group session schedule with remaining seats and the register button"
+          class="w-full h-auto"
+        />
+      </div>
+
+      <div class="mt-10">
+        <Image
+          src={bookingImg}
+          alt="Savicore group coaching booking flow from schedule to session details"
+          class="w-full h-auto"
+        />
+      </div>
+
+      <!-- What's next -->
+      <section class="max-w-[54rem] mx-auto mt-20 lg:mt-28">
+        <p class="case-label">What's next</p>
+        <h2 class="case-h2">We still wanted to do more but..</h2>
+        <p class="case-p">
+          There were so many things we could have improved, such as:
+        </p>
+        <ul class="case-list">
+          <li>Streamlining the rescheduling flow</li>
+          <li>Automating Discord invites once students completed registration</li>
+        </ul>
+        <p class="case-p">
+          We initially planned to tackle these in Q2 or Q3. However, due to
+          legal constraints, we had to pause the project until next year.
+        </p>
+      </section>
+    </div>
+
+    <!-- More fun projects -->
+    <section class="w-full max-w-[80rem] mx-auto px-6 lg:px-[7.5rem] mt-20 lg:mt-28 mb-16">
+      <h2
+        class="w-full text-center text-[2rem] xl:text-[3rem] font-bold leading-[1.1] text-[#020202] mb-10 lg:mb-14"
+        style="font-family: 'Playfair Display', serif;"
+      >
+        🎉 More fun projects! <span class="hidden sm:inline">🎉</span>
+      </h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8 items-start">
+        {
+          otherProjects.map((project) => (
+            <a href={project.href} class="group flex flex-col">
+              <div class="w-full rounded-xl overflow-hidden bg-[#f5f3ff]">
+                <Image
+                  src={project.img}
+                  alt={project.title}
+                  class="w-full h-auto object-contain"
+                />
+              </div>
+              <p class="text-[#2f0bff] text-base mt-4 mb-1">
+                {project.subtitle}
+              </p>
+              <h3
+                class="text-2xl font-bold mb-2 text-[#020202]"
+                style="font-family: 'Playfair Display', serif;"
+              >
+                {project.title}
+              </h3>
+              <p class="italic text-base mb-2">{project.desc}</p>
+              <span class="text-[#2f0bff] font-semibold underline">
+                Read case study
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .case-label {
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #2f0bff;
+    margin-bottom: 0.5rem;
+    font-family: "Playfair Display", serif;
+  }
+
+  .case-h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 1.75rem;
+    line-height: 1.3;
+    font-weight: 700;
+    color: #020202;
+    margin-bottom: 1.25rem;
+  }
+
+  @media (min-width: 1024px) {
+    .case-h2 {
+      font-size: 2rem;
+    }
+  }
+
+  .case-h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 1.35rem;
+    line-height: 1.4;
+    font-weight: 700;
+    color: #020202;
+    margin-bottom: 0.75rem;
+  }
+
+  .case-h4 {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 1.2rem;
+    line-height: 1.45;
+    font-weight: 700;
+    color: #020202;
+    margin-bottom: 0.75rem;
+  }
+
+  .case-p {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: #020202;
+    margin-bottom: 1rem;
+  }
+
+  @media (min-width: 1024px) {
+    .case-p {
+      font-size: 1.125rem;
+    }
+  }
+
+  .case-list {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  @media (min-width: 1024px) {
+    .case-list {
+      font-size: 1.125rem;
+    }
+  }
+
+  .case-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 0.4rem;
+    background: #2f0bff;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+
+  .case-arrow svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .quote-blue,
+  .quote-lavender {
+    border-radius: 0.9rem;
+    padding: 1.75rem 1.75rem 1.75rem 1.5rem;
+    color: #020202;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  @media (min-width: 1024px) {
+    .quote-blue,
+    .quote-lavender {
+      padding: 2.25rem 2.5rem;
+      font-size: 1.0625rem;
+    }
+  }
+
+  .quote-blue {
+    background: #aae5fe;
+  }
+
+  .quote-lavender {
+    background: #dad4fe;
+  }
+
+  .quote-blue--centered {
+    text-align: center;
+  }
+
+  .quote-h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 1.5rem;
+    line-height: 1.35;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .quote-text {
+    font-family: "Playfair Display", serif;
+    font-size: 1.25rem;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 1024px) {
+    .quote-text {
+      font-size: 1.4rem;
+    }
+  }
+
+  .quote-list {
+    list-style: disc;
+    padding-left: 1.4rem;
+    margin-top: 0.75rem;
+    font-family: "Playfair Display", serif;
+    font-size: 1.15rem;
+    line-height: 1.6;
+  }
+
+  .quote-list li + li {
+    margin-top: 0.5rem;
+  }
+</style>
