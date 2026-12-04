@@ -46,6 +46,7 @@ import ContainerGroceryGo from '../components/home/ContainerGroceryGo.astro';
         };
 
         document.addEventListener('DOMContentLoaded', revealSections);
+        window.addEventListener('load', revealSections);
         window.addEventListener('scroll', revealSections, { passive: true });
         window.addEventListener('resize', revealSections);
         revealSections();
