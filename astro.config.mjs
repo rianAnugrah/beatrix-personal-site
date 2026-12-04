@@ -9,6 +9,6 @@ export default defineConfig({
   integrations: [
     tailwind(),
     // Placeholder blog pages are noindex, so keep them out of the sitemap too.
-    sitemap({ filter: (page) => !page.includes('/blog/') && !page.includes('/posts/') }),
+    sitemap({ filter: (page) => !page.includes('/blog/') && !page.includes('/posts/') && !page.endsWith('/work/') }),
   ],
 });

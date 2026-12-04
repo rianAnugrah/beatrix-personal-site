@@ -1,118 +1,19 @@
 ---
-import { Image } from "astro:assets";
-import Layout from "../layouts/Layout.astro";
-import Navbar from "../components/Navbar.astro";
-import Footer from "../components/Footer.astro";
-
-// Alibaba hidden for now — uncomment the import and its entry below to restore.
-// import alibabaImg from "../assets/home/container-desktop-alibaba.png";
-import savicoreImg from "../assets/savicore/hero.png";
-import parabledImg from "../assets/home/container-desktop-parabled.png";
-import brightwasteImg from "../assets/home/container-desktop-brightwaste.png";
-import groceryImg from "../assets/home/container-desktop-grocery-go.png";
-
-const projects = [
-  /* Alibaba hidden for now.
-  {
-    title: "Alibaba.com",
-    subtitle: "App | UX Writing | Localization",
-    note: "B2B funnel purchase journey",
-    desc: "Navigate the B2B purchase journey for Indonesian business buyers to outperform global benchmarks by 2.49%.",
-    img: alibabaImg,
-    href: null,
-  },
-  */
-  {
-    title: "Savicore",
-    subtitle: "Web | Mobile | UX Design | UX Writing",
-    note: "",
-    desc: "Create a seamless path from digital dashboard to esport group coaching for 250+ students monthly.",
-    img: savicoreImg,
-    href: "/works/savicore",
-  },
-  {
-    title: "Parabled",
-    subtitle: "Web | Mobile | UX Design | UX Writing",
-    note: "First version of Savicore",
-    desc: "Revamp the entire learning platform website to attract users and encourage them to register for our coaching plans.",
-    img: parabledImg,
-    href: "/works/parabled",
-  },
-  {
-    title: "BrightWaste",
-    subtitle: "Web | UX Design | UX Writing",
-    note: "🤩 Courier Hacks: First and Public Favorite Winner 🤩",
-    desc: "A sustainable marketplace website that offers users the option to either sell used items or upcycle them.",
-    img: brightwasteImg,
-    href: "/works/brightwaste",
-  },
-  {
-    title: "Grocery Go",
-    subtitle: "Mobile | UX Design | UX Writing",
-    note: "",
-    desc: "An iOS shopping app that automatically scans items in a customer's offline grocery cart, successfully increased shop revenue by 25%.",
-    img: groceryImg,
-    href: "/works/grocery-go",
-  },
-];
+// /work is retired: it now opens the home page so the Work menu goes straight
+// to the landing page. Kept as a redirect so old links still land somewhere.
 ---
-
-<Layout
-  title="Work — Beatrix Intan Cendana"
-  description="Selected work by Beatrix Intan Cendana across content strategy, UX writing, localization and UX design — Savicore, Parabled, BrightWaste and Grocery Go."
->
-  <Navbar />
-  <main class="main w-full max-w-[800px] mx-auto lg:max-w-full overflow-x-hidden">
-    <section
-      class="w-full max-w-[80rem] mx-auto px-6 lg:px-[7.5rem] pt-2 lg:pt-0 pb-16 lg:pb-24"
-    >
-      <h1
-        class="w-full text-center text-[2.25rem] lg:text-[3rem] font-bold leading-[1.1] text-[#020202] mb-10 lg:mb-16"
-        style="font-family: 'Playfair Display', serif;"
-      >
-        Work
-      </h1>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-12 lg:gap-y-16 items-start">
-        {
-          projects.map((project) => {
-            const Tag = project.href ? "a" : "div";
-            return (
-              <Tag
-                {...(project.href ? { href: project.href } : {})}
-                class="group flex flex-col"
-              >
-                <div class="w-full rounded-xl overflow-hidden bg-[#f5f3ff]">
-                  <Image
-                    src={project.img}
-                    alt={project.title}
-                    class="w-full h-auto object-contain"
-                  />
-                </div>
-                <p class="text-[#020202] text-base mt-4 mb-1">
-                  {project.subtitle}
-                </p>
-                <h2
-                  class="text-2xl font-bold mb-2 text-[#020202]"
-                  style="font-family: 'Playfair Display', serif;"
-                >
-                  {project.title}
-                </h2>
-                {project.note && (
-                  <p class="font-bold text-base mb-2">{project.note}</p>
-                )}
-                <p class="italic text-base mb-2">{project.desc}</p>
-                {project.href && (
-                  <span class="text-[#2f0bff] font-semibold underline">
-                    Read case study
-                  </span>
-                )}
-              </Tag>
-            );
-          })
-        }
-      </div>
-    </section>
-  </main>
-  <Footer />
-</Layout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta http-equiv="refresh" content="0; url=/" />
+    <link rel="canonical" href="/" />
+    <title>Work — Beatrix Intan Cendana</title>
+    <script is:inline>window.location.replace("/");</script>
+  </head>
+  <body>
+    <p><a href="/">Continue to the home page</a></p>
+  </body>
+</html>

@@ -69,6 +69,10 @@
     const overlay = document.getElementById("image-zoom");
     if (!overlay) return;
 
+    // The home page shows project thumbnails only; keep them un-zoomable there.
+    const pagePath = window.location.pathname.replace(/\/+$/, "");
+    if (pagePath === "") return;
+
     const modalImg = overlay.querySelector("[data-zoom-img]");
     const closeBtn = overlay.querySelector("[data-zoom-close]");
     const CLOSE_DELAY = 240;

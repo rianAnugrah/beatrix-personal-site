@@ -9,11 +9,12 @@
     class="text-[2.5rem] lg:text-[5rem] leading-[5rem] w-full text-center max-w-[64rem] mx-auto mb-8"
     style="font-family: 'Playfair Display', serif;"
   >
-    Hey, I'm <span id="typewriter"></span><span id="name" class="font-medium text-[#2f0bff]"></span><span id="exclamation"></span>
+    Hey, I'm <span id="article" class="font-medium text-[#2f0bff]"></span><span id="name" class="font-medium text-[#2f0bff]"></span><span id="exclamation"></span>
   </h1>
   <p class="w-full text-center max-w-[45rem] text-lg md:text-xl font-semibold pb-12">
     Senior Content Strategist &amp; UX Writer (5+ yrs) specializing in multilingual content,
-    data-driven localization and AI content systems, with a
+    data-driven localization and AI content systems. Previously at
+    <span class="font-bold">Alibaba Group</span>, where I drove a
     <span class="font-bold">2.49% lift in purchase conversion</span> for the Indonesian market.
   </p>
 
@@ -25,7 +26,7 @@
     let isTyping = false;
 
     // Get DOM elements
-    const typewriterEl = document.getElementById("typewriter");
+    const articleEl = document.getElementById("article");
     const nameEl = document.getElementById("name");
     const exclamationEl = document.getElementById("exclamation");
 
@@ -46,7 +47,6 @@
       isTyping = true;
 
       // Clear previous content
-      typewriterEl.textContent = "";
       nameEl.textContent = "";
       exclamationEl.textContent = "";
 
@@ -54,18 +54,22 @@
       nameIndex = (nameIndex + 1) % names.length;
       charIndex = 0;
 
+      // "Beatrix" needs no article; roles read as "a Creator" / "a Writer".
+      articleEl.textContent = names[nameIndex] === "Beatrix" ? "" : "a ";
+
       // Start typing
       typeWriter();
     }
 
     // Start animation immediately and set interval
     function startAnimation() {
-      if (!typewriterEl || !nameEl || !exclamationEl) {
+      if (!articleEl || !nameEl || !exclamationEl) {
         console.error("DOM elements not found");
         return;
       }
+      articleEl.textContent = "";
       typeWriter(); // Initial run
-      setInterval(resetAndType, 2000); // Switch every 5 seconds
+      setInterval(resetAndType, 2000); // Switch every 2 seconds
     }
 
     // Run when DOM is fully loaded
