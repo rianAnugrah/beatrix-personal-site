@@ -26,11 +26,10 @@ const { sections = defaultSections } = Astro.props;
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
-    border: 1px solid transparent;
-    border-radius: 0.25rem;
+    border: none;
     color: #020202;
     padding: 0.15rem 0.75rem;
-    transition: color 0.2s ease, border-color 0.2s ease;
+    transition: color 0.2s ease;
   }
 
   .section-link:hover {
@@ -38,7 +37,7 @@ const { sections = defaultSections } = Astro.props;
   }
 
   .section-link.is-active {
-    border-color: #020202;
+    color: #2f0bff;
   }
 
   .progress-bar {
