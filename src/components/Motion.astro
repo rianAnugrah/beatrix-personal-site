@@ -1,0 +1,323 @@
+---
+// Scroll-linked motion with GSAP ScrollTrigger.
+// Every effect is scrubbed against scroll progress, so it plays forward and
+// backward whenever the visitor scrolls. Images only fade: no scaling,
+// clipping or sliding inside their frames, so the frame itself never jumps.
+---
+
+<style is:global>
+  @keyframes page-enter {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    main h1,
+    body > h1 {
+      animation: page-enter 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    }
+
+    main h1 + p,
+    body > h1 + p {
+      animation: page-enter 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.08s both;
+    }
+
+    .achievement-page > div > div > div:first-child > div {
+      animation: page-enter 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    }
+
+    .achievement-page > div > div > div:first-child > div:nth-child(2) {
+      animation-delay: 0.12s;
+    }
+  }
+</style>
+<script>
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (!reduceMotion) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
+    const smooth = 0.55;
+    const rise = isDesktop ? 36 : 20;
+    const pagePath = window.location.pathname.replace(/\/+$/, "");
+
+    // Hero: entrance on load, then drift away as the page scrolls.
+    const heroTitle = document.querySelector<HTMLElement>("main h1");
+    let heroCopy: HTMLElement | null = null;
+    if (heroTitle) {
+      const heroBlock = heroTitle.parentElement;
+      heroCopy = heroBlock?.querySelector("p") ?? null;
+
+
+      if (heroBlock && pagePath === "") {
+        gsap.to(heroBlock, {
+          y: -30,
+          opacity: 0.55,
+          ease: "none",
+          scrollTrigger: {
+            trigger: heroBlock,
+            start: "top top",
+            end: "bottom top",
+            scrub: smooth,
+          },
+        });
+      }
+    }
+
+    // Landing cards: copy settles in; images stay put, only fade.
+    gsap.utils.toArray<HTMLElement>(".reveal-section").forEach((card) => {
+      const image = card.querySelector<HTMLImageElement>("img");
+      const copy = card.querySelectorAll("h2, p, a");
+
+      if (image) {
+        gsap.fromTo(
+          image,
+          { opacity: 0.45 },
+          {
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 92%",
+              end: "top 60%",
+              scrub: smooth,
+            },
+          }
+        );
+      }
+
+      if (copy.length) {
+        gsap.fromTo(
+          copy,
+          { y: rise, opacity: 0.35 },
+          {
+            y: 0,
+            opacity: 1,
+            stagger: 0.04,
+            ease: "none",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 88%",
+              end: "top 55%",
+              scrub: smooth,
+            },
+          }
+        );
+      }
+    });
+
+    // Section headings: tied to scroll position, reverses on the way back.
+    gsap.utils
+      .toArray<HTMLElement>(".case-label, .case-h2, .case-h3, .case-h4")
+      .forEach((heading) => {
+        gsap.fromTo(
+          heading,
+          { y: rise, opacity: 0.3 },
+          {
+            y: 0,
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: heading,
+              start: "top 94%",
+              end: "top 62%",
+              scrub: smooth,
+            },
+          }
+        );
+      });
+
+    // Large media: fade only, the frame never moves.
+    gsap.utils.toArray<HTMLImageElement>("main img").forEach((image) => {
+      if (image.closest("#image-zoom")) return;
+      if (image.closest(".reveal-section")) return;
+      // About and Achievement keep their images completely still.
+      if (pagePath === "/about" || pagePath === "/achievement") return;
+      const box = image.getBoundingClientRect();
+      if (box.width < 240) return;
+
+      gsap.fromTo(
+        image,
+        { opacity: 0.5 },
+        {
+          opacity: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: image,
+            start: "top 96%",
+            end: "top 66%",
+            scrub: smooth,
+          },
+        }
+      );
+    });
+
+    // Quote blocks and bordered cards drift up with scroll.
+    gsap.utils
+      .toArray<HTMLElement>(
+        ".quote-blue, .quote-lavender, .quote-sky, .explain-box"
+      )
+      .forEach((block) => {
+        gsap.fromTo(
+          block,
+          { y: rise * 0.8, opacity: 0.35 },
+          {
+            y: 0,
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: block,
+              start: "top 94%",
+              end: "top 66%",
+              scrub: smooth,
+            },
+          }
+        );
+      });
+
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>("section")
+    );
+
+    // Trusted by: quiet staggered settle for the logo row.
+    const trusted = sections.find((section) =>
+      section.textContent?.includes("Trusted by")
+    );
+    if (trusted) {
+      const logos = trusted.querySelectorAll("img");
+      gsap.fromTo(
+        logos,
+        { y: 18, opacity: 0.25 },
+        {
+          y: 0,
+          opacity: 1,
+          stagger: 0.05,
+          ease: "none",
+          scrollTrigger: {
+            trigger: trusted,
+            start: "top 90%",
+            end: "top 52%",
+            scrub: smooth,
+          },
+        }
+      );
+    }
+
+    // What people say: each quote row drifts in with the scroll.
+    const testimonials = sections.find((section) =>
+      section.textContent?.includes("What people say")
+    );
+    if (testimonials) {
+      const rows = Array.from(testimonials.children).filter((el) =>
+        el.classList.contains("flex")
+      );
+      rows.slice(1).forEach((row) => {
+        gsap.fromTo(
+          row,
+          { y: rise * 0.7, opacity: 0.3 },
+          {
+            y: 0,
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: row,
+              start: "top 94%",
+              end: "top 68%",
+              scrub: smooth,
+            },
+          }
+        );
+      });
+    }
+
+    // Mobile drawer: menu items stagger in each time it opens.
+    const drawerToggle = document.querySelector<HTMLInputElement>(
+      ".drawer-toggle"
+    );
+    if (drawerToggle) {
+      const menuLinks = document.querySelectorAll<HTMLElement>(
+        ".drawer-side .menu a"
+      );
+      drawerToggle.addEventListener("change", () => {
+        if (!drawerToggle.checked || !menuLinks.length) return;
+        gsap.fromTo(
+          menuLinks,
+          { x: 26, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.4,
+            stagger: 0.05,
+            ease: "power2.out",
+            overwrite: true,
+          }
+        );
+      });
+    }
+
+    // About: text settles in per section; images stay fixed.
+    if (pagePath === "/about") {
+      gsap.utils.toArray<HTMLElement>("main section").forEach((section) => {
+        const items = Array.from(
+          section.querySelectorAll<HTMLElement>("h1, h2, h3, p")
+        ).filter((el) => el !== heroTitle && el !== heroCopy);
+
+        if (!items.length) return;
+        gsap.fromTo(
+          items,
+          { y: isDesktop ? 18 : 10, opacity: 0.45 },
+          {
+            y: 0,
+            opacity: 1,
+            stagger: 0.03,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 94%",
+              end: "top 55%",
+              scrub: smooth,
+            },
+          }
+        );
+      });
+    }
+
+    if (pagePath === "/achievement") {
+      gsap.utils
+        .toArray<HTMLElement>("main > div > div > div")
+        .forEach((block, index) => {
+          if (index === 0) return;
+          gsap.fromTo(
+            block,
+            { y: rise },
+            {
+              y: 0,
+              ease: "none",
+              scrollTrigger: {
+                trigger: block,
+                start: "top 95%",
+                end: "top 62%",
+                scrub: smooth,
+              },
+            }
+          );
+        });
+    }
+
+    // Apply initial states immediately, then re-measure after media/fonts settle.
+    ScrollTrigger.refresh();
+    window.addEventListener("load", () => ScrollTrigger.refresh());
+  }
+</script>

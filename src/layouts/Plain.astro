@@ -1,4 +1,6 @@
 ---
+import Motion from "../components/Motion.astro";
+
 /**
  * Bare layout for placeholder pages (Astro tutorial leftovers).
  * Keeps them from hurting search results: noindex, no social preview.
@@ -23,10 +25,11 @@ const pageDescription: string =
     <meta name="robots" content="noindex, nofollow" />
     <meta name="description" content={pageDescription} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
-    <title>{pageTitle} — Beatrix Intan Cendana</title>
+    <title>{pageTitle} - Beatrix Intan Cendana</title>
   </head>
   <body class="p-8" style="font-family: 'Open Sans', sans-serif;">
     <p><a href="/">&larr; Back to home</a></p>
     <slot />
+    <Motion />
   </body>
 </html>

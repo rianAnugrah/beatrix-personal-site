@@ -17,6 +17,9 @@ importers:
       astro:
         specifier: ^4.15.4
         version: 4.15.8(@types/node@26.6.11)(rollup@4.22.4)(supports-color@5.5.0)(typescript@5.6.2)
+      gsap:
+        specifier: ^3.15.1
+        version: 3.15.1
       sharp:
         specifier: ^0.33.5
         version: 0.33.5
@@ -1009,6 +1012,9 @@ packages:
   gray-matter@4.0.3:
     resolution: {integrity: sha512-5v6yZd4JK3eMI3FqqCouswVqwugaA9r4dNZB1wwcmrD02QkV5H0y7XBQW8QwQqEaZY1pM9aqORSORhJRdNK44Q==}
     engines: {node: '>=6.0'}
+
+  gsap@3.15.1:
+    resolution: {integrity: sha512-63yjWRFWj3QRP1UOuD8kcidCcy3nxb1mMRpwHr/xJRvPfm9GtWOXFAYUiL0ro1fgPq2nY53LR+98pAgy9BumBg==}
 
   has-flag@3.0.0:
     resolution: {integrity: sha512-sKJf1+ceQBr4SMkvQnBDNDtf4TXpVhVGateu0t918bl30FnbE2m4vNLX+VWe/dpjlb+HugGYzW7uQXH98HPEYw==}
@@ -2894,6 +2900,8 @@ snapshots:
       kind-of: 6.0.3
       section-matter: 1.0.0
       strip-bom-string: 1.0.0
+
+  gsap@3.15.1: {}
 
   has-flag@3.0.0: {}
 

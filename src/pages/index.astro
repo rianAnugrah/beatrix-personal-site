@@ -7,7 +7,7 @@ import ContainerSavicore from '../components/home/ContainerSavicore.astro';
 import TrustedBy from '../components/home/TrustedBy.astro';
 import WhatPeopleSay from '../components/home/WhatPeopleSay.astro';
 import ContainerParabled from '../components/home/ContainerParabled.astro';
-// Alibaba hidden for now — uncomment to bring the card back.
+// Alibaba hidden for now â€” uncomment to bring the card back.
 // import ContainerAlibaba from '../components/home/ContainerAlibaba.astro';
 import ContainerBrightWaste from '../components/home/ContainerBrightWaste.astro';
 import ContainerGroceryGo from '../components/home/ContainerGroceryGo.astro';
@@ -17,7 +17,7 @@ import ContainerGroceryGo from '../components/home/ContainerGroceryGo.astro';
 ---
 
 <Layout
-    title="Beatrix Intan Cendana — Content Strategist & UX Writer"
+    title="Beatrix Intan Cendana â€” Content Strategist & UX Writer"
     description="Portfolio of Beatrix Intan Cendana, senior content strategist and UX writer with 5+ years in multilingual content, localization and AI content systems, with a 2.49% lift in purchase conversion."
 >
     <Navbar />
@@ -33,22 +33,4 @@ import ContainerGroceryGo from '../components/home/ContainerGroceryGo.astro';
         <WhatPeopleSay />
     </main>
     <Footer />
-    <script>
-        // Reveal each project card once it is near the viewport. Unlike an
-        // IntersectionObserver threshold, this also catches cards that were
-        // scrolled past quickly, so nothing stays invisible.
-        const revealSections = () => {
-            document.querySelectorAll('.reveal-section:not(.visible)').forEach((section) => {
-                if (section.getBoundingClientRect().top < window.innerHeight * 0.95) {
-                    section.classList.add('visible');
-                }
-            });
-        };
-
-        document.addEventListener('DOMContentLoaded', revealSections);
-        window.addEventListener('load', revealSections);
-        window.addEventListener('scroll', revealSections, { passive: true });
-        window.addEventListener('resize', revealSections);
-        revealSections();
-    </script>
 </Layout>

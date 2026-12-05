@@ -16,6 +16,7 @@ const {
 } = Astro.props;
 
 import ImageZoom from "../components/ImageZoom.astro";
+import Motion from "../components/Motion.astro";
 
 const site = Astro.site ?? new URL("https://beatrixcdn.vercel.app");
 const canonical = new URL(Astro.url.pathname, site);
@@ -124,5 +125,6 @@ const ogType = canonical.pathname === "/" ? "website" : "article";
   <body class="text-[#020202] bg-[#FFF2EF] lg:bg-white" style="font-family: 'Open Sans', sans-serif;">
     <slot />
     <ImageZoom />
+    <Motion />
   </body>
 </html>
