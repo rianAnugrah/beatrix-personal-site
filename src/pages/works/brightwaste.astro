@@ -914,10 +914,10 @@ const otherProjects = [
         {
           otherProjects.map((project) => (
             <a href={project.href} class="group flex flex-col">
-              <div class="w-full rounded-xl overflow-hidden bg-[#f5f3ff]">
-                <Image src={project.img} alt={project.title} class="w-full h-auto object-contain" />
+              <div class="w-full aspect-[29/20] rounded-xl overflow-hidden bg-[#f5f3ff]">
+                <Image src={project.img} alt={project.title} class="w-full h-full object-cover object-top" />
               </div>
-              <p class="text-[#2f0bff] text-base mt-4 mb-1">{project.subtitle}</p>
+              <p class="text-[#020202] text-base mt-4 mb-1">{project.subtitle}</p>
               <h3 class="text-2xl font-bold mb-2 text-[#020202]" style="font-family: 'Playfair Display', serif;">
                 {project.title}
               </h3>
@@ -936,6 +936,9 @@ const otherProjects = [
       { id: "overview", label: "Overview" },
       { id: "perspective", label: "Insights" },
       { id: "ideation", label: "Strategy" },
+      { id: "ui", label: "Design" },
+      { id: "impact", label: "Impact" },
+      { id: "result", label: "Learning" },
     ]}
   />
 </Layout>
