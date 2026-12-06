@@ -26,6 +26,16 @@ const pageDescription: string =
     <meta name="description" content={pageDescription} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <title>{pageTitle} - Beatrix Intan Cendana</title>
+    <script is:inline>
+      (function () {
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduce) return;
+        document.documentElement.classList.add("anim");
+        setTimeout(function () {
+          if (!window.__enterInit) document.documentElement.classList.remove("anim");
+        }, 2500);
+      })();
+    </script>
   </head>
   <body class="p-8" style="font-family: 'Open Sans', sans-serif;">
     <p><a href="/">&larr; Back to home</a></p>

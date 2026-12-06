@@ -1,323 +1,208 @@
 ---
-// Scroll-linked motion with GSAP ScrollTrigger.
-// Every effect is scrubbed against scroll progress, so it plays forward and
-// backward whenever the visitor scrolls. Images only fade: no scaling,
-// clipping or sliding inside their frames, so the frame itself never jumps.
+// Unified entrance motion for every page.
+// One reusable token set (duration, easing, distance, stagger) drives all
+// entrances: fade + small rise, played once when an element enters the
+// viewport (IntersectionObserver). Above-the-fold elements play on load.
+// Only transform and opacity animate; images reveal after they load.
+// prefers-reduced-motion disables everything. The html.anim gate is added
+// by an inline script in the layout head so nothing flashes before setup.
 ---
 
 <style is:global>
-  @keyframes page-enter {
+  :root {
+    --enter-duration: 600ms;
+    --enter-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --enter-rise: 24px;
+    --enter-stagger: 90ms;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html.anim [data-enter] {
+      opacity: 0;
+      transform: translate3d(0, var(--enter-rise), 0);
+      transition:
+        opacity var(--enter-duration) var(--enter-ease),
+        transform var(--enter-duration) var(--enter-ease);
+    }
+
+    html.anim [data-enter].is-entered {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Mobile drawer: items slide in from the right each time it opens. */
+    html.anim .drawer-toggle:checked ~ .drawer-side .menu a {
+      animation: drawer-enter 400ms var(--enter-ease) both;
+      animation-delay: calc(var(--drawer-i, 0) * 60ms);
+    }
+  }
+
+  @keyframes drawer-enter {
     from {
       opacity: 0;
-      transform: translate3d(0, 22px, 0);
+      transform: translate3d(26px, 0, 0);
     }
     to {
       opacity: 1;
       transform: none;
     }
   }
-
-  @media (prefers-reduced-motion: no-preference) {
-    main h1,
-    body > h1 {
-      animation: page-enter 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
-    }
-
-    main h1 + p,
-    body > h1 + p {
-      animation: page-enter 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.08s both;
-    }
-
-    .achievement-page > div > div > div:first-child > div {
-      animation: page-enter 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
-    }
-
-    .achievement-page > div > div > div:first-child > div:nth-child(2) {
-      animation-delay: 0.12s;
-    }
-  }
 </style>
 <script>
-  import gsap from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
-
   const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  if (!reduceMotion) {
-    gsap.registerPlugin(ScrollTrigger);
+  // Tells the inline head script that the motion module is alive.
+  (window as unknown as Record<string, unknown>).__enterInit = true;
 
-    const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
-    const smooth = 0.55;
-    const rise = isDesktop ? 36 : 20;
-    const pagePath = window.location.pathname.replace(/\/+$/, "");
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const DURATION = 600;
+    const STAGGER = 90;
+    const MAX_STAGGER_STEPS = 5;
 
-    // Hero: entrance on load, then drift away as the page scrolls.
-    const heroTitle = document.querySelector<HTMLElement>("main h1");
-    let heroCopy: HTMLElement | null = null;
-    if (heroTitle) {
-      const heroBlock = heroTitle.parentElement;
-      heroCopy = heroBlock?.querySelector("p") ?? null;
+    // Persistent chrome and functional overlays keep their own behavior.
+    const EXCLUDE = "nav, header, .drawer, #image-zoom, [data-no-enter]";
+    const INLINE_TAGS = new Set([
+      "SPAN", "A", "STRONG", "EM", "B", "I", "BR", "SMALL", "SUP", "SUB",
+      "CODE", "U", "S",
+    ]);
+    const UNIT_SELECTOR = [
+      "h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "img", "svg", "a",
+      "button", "blockquote", "figure", "pre", "hr", "table", "div",
+      ".quote-blue", ".quote-lavender", ".quote-sky", ".explain-box",
+    ].join(",");
 
+    const scopes = Array.from(
+      document.querySelectorAll<HTMLElement>("main, footer")
+    );
+    if (!scopes.length) scopes.push(document.body);
 
-      if (heroBlock && pagePath === "") {
-        gsap.to(heroBlock, {
-          y: -30,
-          opacity: 0.55,
-          ease: "none",
-          scrollTrigger: {
-            trigger: heroBlock,
-            start: "top top",
-            end: "bottom top",
-            scrub: smooth,
-          },
-        });
-      }
-    }
+    // A div counts as a text unit only when it holds text with inline-only
+    // children (Achievement and WhatsNext style their copy as divs/spans).
+    const isTextLeaf = (el: HTMLElement) => {
+      if (!el.textContent?.trim()) return false;
+      return Array.from(el.children).every((child) =>
+        INLINE_TAGS.has(child.tagName)
+      );
+    };
 
-    // Landing cards: copy settles in; images stay put, only fade.
-    gsap.utils.toArray<HTMLElement>(".reveal-section").forEach((card) => {
-      const image = card.querySelector<HTMLImageElement>("img");
-      const copy = card.querySelectorAll("h2, p, a");
+    const units: HTMLElement[] = [];
+    const seen = new Set<HTMLElement>();
 
-      if (image) {
-        gsap.fromTo(
-          image,
-          { opacity: 0.45 },
-          {
-            opacity: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: card,
-              start: "top 92%",
-              end: "top 60%",
-              scrub: smooth,
-            },
+    for (const scope of scopes) {
+      scope.querySelectorAll<HTMLElement>(UNIT_SELECTOR).forEach((el) => {
+        if (el.closest(EXCLUDE)) return;
+        if (el.closest("[data-enter]")) return;
+        if (el.tagName === "DIV" && !isTextLeaf(el)) {
+          // Empty decorative blocks (quote accent bars) join the entrance
+          // too; fixed chrome like the progress bar never does.
+          if (el.children.length || el.textContent?.trim()) return;
+          const style = getComputedStyle(el);
+          if (
+            style.position === "fixed" ||
+            style.backgroundColor === "rgba(0, 0, 0, 0)" ||
+            style.backgroundColor === "transparent"
+          ) {
+            return;
           }
-        );
-      }
-
-      if (copy.length) {
-        gsap.fromTo(
-          copy,
-          { y: rise, opacity: 0.35 },
-          {
-            y: 0,
-            opacity: 1,
-            stagger: 0.04,
-            ease: "none",
-            scrollTrigger: {
-              trigger: card,
-              start: "top 88%",
-              end: "top 55%",
-              scrub: smooth,
-            },
-          }
-        );
-      }
-    });
-
-    // Section headings: tied to scroll position, reverses on the way back.
-    gsap.utils
-      .toArray<HTMLElement>(".case-label, .case-h2, .case-h3, .case-h4")
-      .forEach((heading) => {
-        gsap.fromTo(
-          heading,
-          { y: rise, opacity: 0.3 },
-          {
-            y: 0,
-            opacity: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: heading,
-              start: "top 94%",
-              end: "top 62%",
-              scrub: smooth,
-            },
-          }
-        );
-      });
-
-    // Large media: fade only, the frame never moves.
-    gsap.utils.toArray<HTMLImageElement>("main img").forEach((image) => {
-      if (image.closest("#image-zoom")) return;
-      if (image.closest(".reveal-section")) return;
-      // About and Achievement keep their images completely still.
-      if (pagePath === "/about" || pagePath === "/achievement") return;
-      const box = image.getBoundingClientRect();
-      if (box.width < 240) return;
-
-      gsap.fromTo(
-        image,
-        { opacity: 0.5 },
-        {
-          opacity: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: image,
-            start: "top 96%",
-            end: "top 66%",
-            scrub: smooth,
-          },
         }
-      );
-    });
 
-    // Quote blocks and bordered cards drift up with scroll.
-    gsap.utils
-      .toArray<HTMLElement>(
-        ".quote-blue, .quote-lavender, .quote-sky, .explain-box"
-      )
-      .forEach((block) => {
-        gsap.fromTo(
-          block,
-          { y: rise * 0.8, opacity: 0.35 },
-          {
-            y: 0,
-            opacity: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: block,
-              start: "top 94%",
-              end: "top 66%",
-              scrub: smooth,
-            },
-          }
-        );
-      });
+        let unit = el;
+        const parent = el.parentElement;
 
-    const sections = Array.from(
-      document.querySelectorAll<HTMLElement>("section")
-    );
-
-    // Trusted by: quiet staggered settle for the logo row.
-    const trusted = sections.find((section) =>
-      section.textContent?.includes("Trusted by")
-    );
-    if (trusted) {
-      const logos = trusted.querySelectorAll("img");
-      gsap.fromTo(
-        logos,
-        { y: 18, opacity: 0.25 },
-        {
-          y: 0,
-          opacity: 1,
-          stagger: 0.05,
-          ease: "none",
-          scrollTrigger: {
-            trigger: trusted,
-            start: "top 90%",
-            end: "top 52%",
-            scrub: smooth,
-          },
+        // A lone image inside its own wrapper animates as the whole frame,
+        // so cover-fit images never slide around inside their box.
+        if (
+          el.tagName === "IMG" &&
+          parent &&
+          parent.tagName === "DIV" &&
+          parent.children.length === 1 &&
+          !parent.closest(EXCLUDE)
+        ) {
+          unit = parent;
         }
-      );
-    }
 
-    // What people say: each quote row drifts in with the scroll.
-    const testimonials = sections.find((section) =>
-      section.textContent?.includes("What people say")
-    );
-    if (testimonials) {
-      const rows = Array.from(testimonials.children).filter((el) =>
-        el.classList.contains("flex")
-      );
-      rows.slice(1).forEach((row) => {
-        gsap.fromTo(
-          row,
-          { y: rise * 0.7, opacity: 0.3 },
-          {
-            y: 0,
-            opacity: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: row,
-              start: "top 94%",
-              end: "top 68%",
-              scrub: smooth,
-            },
-          }
-        );
+        // Icon links (footer socials) animate as the link, not the raw svg.
+        if (
+          el.tagName === "SVG" &&
+          parent &&
+          parent.tagName === "A" &&
+          parent.children.length === 1
+        ) {
+          unit = parent;
+        }
+
+        if (unit.closest("[data-enter]") || seen.has(unit)) return;
+        seen.add(unit);
+        unit.setAttribute("data-enter", "");
+        units.push(unit);
       });
     }
 
-    // Mobile drawer: menu items stagger in each time it opens.
-    const drawerToggle = document.querySelector<HTMLInputElement>(
-      ".drawer-toggle"
-    );
-    if (drawerToggle) {
-      const menuLinks = document.querySelectorAll<HTMLElement>(
-        ".drawer-side .menu a"
-      );
-      drawerToggle.addEventListener("change", () => {
-        if (!drawerToggle.checked || !menuLinks.length) return;
-        gsap.fromTo(
-          menuLinks,
-          { x: 26, opacity: 0 },
-          {
-            x: 0,
-            opacity: 1,
-            duration: 0.4,
-            stagger: 0.05,
-            ease: "power2.out",
-            overwrite: true,
-          }
-        );
+    const reveal = (el: HTMLElement, delay: number) => {
+      el.style.transitionDelay = `${delay}ms`;
+
+      const show = () => {
+        el.classList.add("is-entered");
+        // Once settled, drop the entrance hooks so hover transitions and
+        // normal styles take over again.
+        window.setTimeout(() => {
+          el.removeAttribute("data-enter");
+          el.classList.remove("is-entered");
+          el.style.transitionDelay = "";
+        }, DURATION + delay + 120);
+      };
+
+      // Images must be ready before they animate in.
+      const images =
+        el.tagName === "IMG"
+          ? [el as HTMLImageElement]
+          : Array.from(el.querySelectorAll<HTMLImageElement>("img"));
+      const pending = images.filter((img) => !img.complete);
+      if (!pending.length) {
+        show();
+        return;
+      }
+      let left = pending.length;
+      const done = () => {
+        left -= 1;
+        if (left === 0) show();
+      };
+      pending.forEach((img) => {
+        img.addEventListener("load", done, { once: true });
+        img.addEventListener("error", done, { once: true });
       });
-    }
+    };
 
-    // About: text settles in per section; images stay fixed.
-    if (pagePath === "/about") {
-      gsap.utils.toArray<HTMLElement>("main section").forEach((section) => {
-        const items = Array.from(
-          section.querySelectorAll<HTMLElement>("h1, h2, h3, p")
-        ).filter((el) => el !== heroTitle && el !== heroCopy);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const batch = entries
+          .filter((entry) => entry.isIntersecting)
+          .map((entry) => entry.target as HTMLElement);
+        if (!batch.length) return;
 
-        if (!items.length) return;
-        gsap.fromTo(
-          items,
-          { y: isDesktop ? 18 : 10, opacity: 0.45 },
-          {
-            y: 0,
-            opacity: 1,
-            stagger: 0.03,
-            ease: "none",
-            scrollTrigger: {
-              trigger: section,
-              start: "top 94%",
-              end: "top 55%",
-              scrub: smooth,
-            },
-          }
+        // Elements entering together flow in sequence, not all at once.
+        batch.sort((a, b) =>
+          a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING
+            ? -1
+            : 1
         );
-      });
-    }
-
-    if (pagePath === "/achievement") {
-      gsap.utils
-        .toArray<HTMLElement>("main > div > div > div")
-        .forEach((block, index) => {
-          if (index === 0) return;
-          gsap.fromTo(
-            block,
-            { y: rise },
-            {
-              y: 0,
-              ease: "none",
-              scrollTrigger: {
-                trigger: block,
-                start: "top 95%",
-                end: "top 62%",
-                scrub: smooth,
-              },
-            }
-          );
+        batch.forEach((el, index) => {
+          observer.unobserve(el);
+          reveal(el, Math.min(index, MAX_STAGGER_STEPS) * STAGGER);
         });
-    }
+      },
+      // No bottom inset: an inset would never trigger elements sitting in
+      // the last pixels of a page that cannot scroll any further.
+      { threshold: 0 }
+    );
 
-    // Apply initial states immediately, then re-measure after media/fonts settle.
-    ScrollTrigger.refresh();
-    window.addEventListener("load", () => ScrollTrigger.refresh());
+    units.forEach((el) => observer.observe(el));
+
+    // Stagger order for the mobile drawer links (CSS plays it on each open).
+    document
+      .querySelectorAll<HTMLElement>(".drawer-side .menu a")
+      .forEach((el, index) => el.style.setProperty("--drawer-i", String(index)));
   }
 </script>

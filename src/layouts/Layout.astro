@@ -42,6 +42,19 @@ const ogType = canonical.pathname === "/" ? "website" : "article";
     <meta name="author" content="Beatrix Intan Cendana" />
     <meta name="theme-color" content="#2f0bff" />
 
+    <!-- Entrance-motion gate: set before first paint so nothing flashes.
+         If the motion module never runs, content stays visible. -->
+    <script is:inline>
+      (function () {
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduce) return;
+        document.documentElement.classList.add("anim");
+        setTimeout(function () {
+          if (!window.__enterInit) document.documentElement.classList.remove("anim");
+        }, 2500);
+      })();
+    </script>
+
     <!-- Icons / PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />

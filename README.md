@@ -47,56 +47,43 @@ Example:
 
 ## Getting Started
 
-To get a local copy up and running, follow these simple steps.
+**Baru pertama kali? Baca [Panduan menjalankan di komputer](RUN-LOCAL.md).** Isinya langkah dari nol, termasuk skrip sekali klik untuk Windows, macOS, dan Linux.
 
 ### Prerequisites
 
-Make sure you have the following tools installed:
+- [Node.js](https://nodejs.org/) LTS, versi **18 atau lebih baru**
+- npm (ikut terpasang bersama Node.js)
+- Git (opsional, untuk clone dan update)
 
-- [Node.js](https://nodejs.org/) >= v14.x
-- [Yarn](https://yarnpkg.com/) or [npm](https://www.npmjs.com/)
-  
-Optional but recommended:
+### One-click scripts
 
-- [Astro CLI](https://docs.astro.build/getting-started/#install) (for easier development)
+| Sistem | Jalankan |
+|---|---|
+| Windows | klik dua kali `start-local.bat` |
+| macOS | klik dua kali `start-local.command` |
+| Linux | `./start-local.sh` |
+
+Skrip otomatis mengecek Node.js, memasang dependency saat pertama kali, menyalakan server, dan membuka `http://localhost:4321`.
+
+### Manual
+
+```bash
+git clone https://github.com/rianAnugrah/beatrix-personal-site.git
+cd beatrix-personal-site
+npm install
+npm run dev
+```
+
+Situs berjalan di `http://localhost:4321`.
 
 ---
 
-## Installation
-
-Clone the repo and install the dependencies.
+## Build
 
 ```bash
-# Clone the repo
-git clone https://github.com/your-username/your-astro-project.git
-
-# Navigate to the project directory
-cd your-astro-project
-
-# Install dependencies
-yarn install
+npm run build    # hasil siap online ada di dist/
+npm run preview  # mengecek hasil build seperti versi online
 ```
-
----
-
-## Usage
-
-To start the development server:
-
-```bash
-# Start the dev server
-yarn dev
-```
-
-This will start a local server on `http://localhost:3000` where you can view your site.
-
-To build the project for production:
-
-```bash
-yarn build
-```
-
-This will output the optimized static assets to the `dist/` folder.
 
 ---
 
@@ -114,16 +101,16 @@ Check out the [Astro Documentation](https://docs.astro.build) for more detailed 
 
 ## Deployment
 
-Astro supports various deployment platforms like Vercel, Netlify, and more. To deploy your project, follow these steps:
+Situs ini terhubung ke Vercel: setiap push ke branch `main` otomatis dideploy ke https://beatrixcdn.vercel.app. Untuk deploy manual:
 
-1. Build the static files:
+1. Build dulu:
    ```bash
-   yarn build
+   npm run build
    ```
 
-2. Deploy the `dist/` folder to your hosting provider.
+2. Unggah folder `dist/` ke hosting pilihan (Vercel, Netlify, dan lainnya).
 
-For detailed deployment instructions, check [Astro’s official deployment guide](https://docs.astro.build/en/guides/deploy/).
+Panduan lengkap: [Astro deployment guide](https://docs.astro.build/en/guides/deploy/).
 
 ---
 
