@@ -22,7 +22,7 @@ const site = Astro.site ?? new URL("https://beatrixcdn.vercel.app");
 const canonical = new URL(Astro.url.pathname, site);
 const socialImage = new URL(image, site);
 
-const fullTitle = title.includes("Beatrix") ? title : `${title} — Beatrix Intan Cendana`;
+const fullTitle = title.includes("Beatrix") ? title : `${title} | Beatrix Intan Cendana`;
 
 // Only the home page is a website; detail pages read as articles.
 const ogType = canonical.pathname === "/" ? "website" : "article";
@@ -73,7 +73,7 @@ const ogType = canonical.pathname === "/" ? "website" : "article";
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Beatrix Intan Cendana — Senior Content Strategist & UX Writer" />
+    <meta property="og:image:alt" content="Beatrix Intan Cendana | Senior Content Strategist & UX Writer" />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter / X -->
@@ -81,7 +81,7 @@ const ogType = canonical.pathname === "/" ? "website" : "article";
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
-    <meta name="twitter:image:alt" content="Beatrix Intan Cendana — Senior Content Strategist & UX Writer" />
+    <meta name="twitter:image:alt" content="Beatrix Intan Cendana | Senior Content Strategist & UX Writer" />
 
     <!-- Google Fonts: Playfair Display -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
